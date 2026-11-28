@@ -6,6 +6,8 @@
   const TRACKS = [
     { key: "ads", name: "Ads and reels", short: "Ads", c: "var(--t-ads)", icon: "ph-storefront",
       intro: "Short films for made-up shops, the kind of ad a small business could post this week.", wide: true },
+    { key: "ugc", name: "IG and UGC edits", short: "IG / UGC", c: "var(--t-ugc)", icon: "ph-instagram-logo",
+      intro: "Real footage cut for Instagram. Podcasts and talking heads become vertical shorts with a hook in the first second, captions that follow the voice and graphics that carry the point." },
     { key: "world", name: "In My World", short: "In My World", c: "var(--t-world)", icon: "ph-globe-hemisphere-west",
       intro: "My own series of twelve vertical short stories. Each one is set somewhere ordinary, a boiler round in the north of England or a post office in Ohio, with one impossible rule. <strong>The rule is always drawn in orange</strong>, so you learn to spot the magic." },
     { key: "howso", name: "How so?", short: "How so?", c: "var(--t-howso)", icon: "ph-flask",
@@ -26,6 +28,8 @@
     { track: "ads", file: "ashgrove-cinematic.mp4", poster: "ashgrove-cinematic.jpg", name: "Cinematic product film", client: "Ashgrove Candle Co., Brooklyn", desc: "A slow, warm product film for a made-up candle maker in Brooklyn.", format: "16:9", dur: 33 },
     { track: "ads", file: "miller-whiteboard.mp4", poster: "miller-whiteboard.jpg", name: "Whiteboard explainer", client: "Miller Family Plumbing, Columbus", desc: "A hand-drawn whiteboard explainer for a made-up family plumber in Columbus, Ohio.", format: "16:9", dur: 32 },
     { track: "ads", file: "blue-hour.mp4", poster: "blue-hour.jpg", name: "Inked 3D world", client: "Hill town", desc: "An inked 3D fly-through of a hill town at golden hour. At blue hour its windows light up in a wave while a rider watches.", format: "9:16", dur: 15, tall: true },
+
+    { track: "ugc", file: "sacseat-short.mp4", poster: "sacseat-short.jpg", name: "Podcast to short", client: "The Sacramento Seat, spec edit", desc: "An hour-long interview about homelessness, cut to 48 seconds. Six moments re-ordered into one argument, wide shots framed as a window with graphics underneath, captions that light up word by word, and the music drops out for the line that matters.", format: "9:16", dur: 48, tall: true },
 
     W("001", "world001-cold.mp4", "Cold", "being thought about keeps you warm.", "UK", 89.5),
     W("002", "world002-unsaid.mp4", "Unsaid", "every word you don't say becomes a letter.", "US", 79.5),
