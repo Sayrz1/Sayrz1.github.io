@@ -8,6 +8,8 @@
       intro: "Short films for made-up shops, the kind of ad a small business could post this week.", wide: true },
     { key: "ugc", name: "IG and UGC edits", short: "IG / UGC", c: "var(--t-ugc)", icon: "ph-instagram-logo",
       intro: "Real footage cut for Instagram. Podcasts and talking heads become vertical shorts with a hook in the first second, captions that follow the voice and graphics that carry the point." },
+    { key: "rosie", name: "One ad, five styles", short: "5 styles", c: "var(--t-rosie)", icon: "ph-swatches",
+      intro: "One 90-second ad for my own work, made five times. The script, voice-over and sound stay the same; only the hand changes. A Leeds florist's old website tells you how she found me, then my real portfolio plays on her laptop." },
     { key: "world", name: "In My World", short: "In My World", c: "var(--t-world)", icon: "ph-globe-hemisphere-west",
       intro: "My own series of twelve vertical short stories. Each one is set somewhere ordinary, a boiler round in the north of England or a post office in Ohio, with one impossible rule. <strong>The rule is always drawn in orange</strong>, so you learn to spot the magic." },
     { key: "howso", name: "How so?", short: "How so?", c: "var(--t-howso)", icon: "ph-flask",
@@ -17,6 +19,7 @@
   ];
 
   const W = (n, file, name, rule, where, dur) => ({ track: "world", file: "world/" + file, poster: "world/world" + n + "-cover.jpg", name: "World " + n + " · " + name, short: name, client: "In my world, <em>" + rule + "</em>", setting: "Set in the " + where, desc: "In my world, <em>" + rule + "</em>", format: "9:16 · set in the " + where, dur, tall: true, num: n });
+  const R = (n, file, look, how) => ({ track: "rosie", file: "rosie/" + file, poster: "rosie/" + file.replace(".mp4", ".jpg"), name: "Rosie's website · " + look, short: look, client: how, desc: "Rosie has run a flower shop in Leeds for eleven years, and her website is the reason it's empty. The website tells the story itself: how she found me, my portfolio on her screen, and the queue outside the next morning. " + how, format: "9:16", dur: 90, tall: true, num: "0" + n });
   const H = (n, file, name, q, dur) => ({ track: "howso", file: "howso/" + file, poster: "howso/howso-0" + n + "-cover.jpg", name: "Episode " + n + " · " + name, short: name, client: q, desc: q + " One question, answered with labelled diagrams in about 90 seconds.", format: "9:16 · Season 2", dur, tall: true, num: "0" + n });
 
   const CLIPS = [
@@ -30,6 +33,12 @@
     { track: "ads", file: "blue-hour.mp4", poster: "blue-hour.jpg", name: "Inked 3D world", client: "Hill town", desc: "An inked 3D fly-through of a hill town at golden hour. At blue hour its windows light up in a wave while a rider watches.", format: "9:16", dur: 15, tall: true },
 
     { track: "ugc", file: "sacseat-short.mp4", poster: "sacseat-short.jpg", name: "Podcast to short", client: "The Sacramento Seat, spec edit", desc: "An hour-long interview about homelessness, cut to 48 seconds. Six moments re-ordered into one argument, wide shots framed as a window with graphics underneath, captions that light up word by word, and the music drops out for the line that matters.", format: "9:16", dur: 48, tall: true },
+
+    R(1, "rosie-oil.mp4", "Oil paint", "Palette-knife oil paint. Each new shot is painted over the last one."),
+    // R(3, "rosie-watercolour.mp4", "Watercolour", "Watercolour washes and wobbling ink lines, painted frame by frame."),  (render pending)
+    // R(4, "rosie-paper.mp4", "Paper cut-out", "Card, torn paper and split-pin puppets, moving in stop-motion steps."),  (render pending)
+    R(2, "rosie-pixel.mp4", "Pixel art", "A world 270 pixels wide, with dithered night skies and game-style text boxes."),
+    // R(5, "rosie-flat.mp4", "Soft flat", "Rounded shapes, soft light and slow camera glides."),  (render pending)
 
     W("001", "world001-cold.mp4", "Cold", "being thought about keeps you warm.", "UK", 89.5),
     W("002", "world002-unsaid.mp4", "Unsaid", "every word you don't say becomes a letter.", "US", 79.5),
