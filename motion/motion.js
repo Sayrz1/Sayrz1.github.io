@@ -30,7 +30,6 @@
     { track: "ads", file: "tilly-salon.mp4", poster: "tilly-salon.jpg", name: "Cartoon explainer ad", client: "Tilly, AI front desk for salons", desc: "A cartoon explainer for Tilly, a made-up AI front desk that picks up the phone so salon staff don't have to.", format: "16:9", dur: 75 },
     { track: "ads", file: "ashgrove-cinematic.mp4", poster: "ashgrove-cinematic.jpg", name: "Cinematic product film", client: "Ashgrove Candle Co., Brooklyn", desc: "A slow, warm product film for a made-up candle maker in Brooklyn.", format: "16:9", dur: 33 },
     { track: "ads", file: "miller-whiteboard.mp4", poster: "miller-whiteboard.jpg", name: "Whiteboard explainer", client: "Miller Family Plumbing, Columbus", desc: "A hand-drawn whiteboard explainer for a made-up family plumber in Columbus, Ohio.", format: "16:9", dur: 32 },
-    { track: "ads", file: "blue-hour.mp4", poster: "blue-hour.jpg", name: "Inked 3D world", client: "Hill town", desc: "An inked 3D fly-through of a hill town at golden hour. At blue hour its windows light up in a wave while a rider watches.", format: "9:16", dur: 15, tall: true },
 
     { track: "ugc", file: "sacseat-short.mp4", poster: "sacseat-short.jpg", name: "Podcast to short", client: "The Sacramento Seat, spec edit", desc: "An hour-long interview about homelessness, cut to 48 seconds. Six moments re-ordered into one argument, wide shots framed as a window with graphics underneath, captions that light up word by word, and the music drops out for the line that matters.", format: "9:16", dur: 48, tall: true },
 
