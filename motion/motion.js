@@ -19,7 +19,7 @@
   ];
 
   const W = (n, file, name, rule, where, dur) => ({ track: "world", file: "world/" + file, poster: "world/world" + n + "-cover.jpg", name: "World " + n + " · " + name, short: name, client: "In my world, <em>" + rule + "</em>", setting: "Set in the " + where, desc: "In my world, <em>" + rule + "</em>", format: "9:16 · set in the " + where, dur, tall: true, num: n });
-  const R = (n, file, look, how) => ({ track: "rosie", file: "rosie/" + file, poster: "rosie/" + file.replace(".mp4", ".jpg"), name: "Rosie's website · " + look, short: look, client: how, desc: "Rosie has run a flower shop in Leeds for eleven years, and her website is the reason it's empty. The website tells the story itself: how she found me, my portfolio on her screen, and the queue outside the next morning. " + how, format: "9:16", dur: 90, tall: true, num: "0" + n });
+  const R = (n, file, look, how) => ({ track: "rosie", file: "rosie/" + file + "?v=20261129j", poster: "rosie/" + file.replace(".mp4", ".jpg") + "?v=20261129j", name: "Rosie's website · " + look, short: look, client: how, desc: "Rosie has run a flower shop in Leeds for eleven years, and her website is the reason it's empty. The website tells the story itself: how she found me, my portfolio on her screen, and the queue outside the next morning. " + how, format: "9:16", dur: 90, tall: true, num: "0" + n });
   const H = (n, file, name, q, dur) => ({ track: "howso", file: "howso/" + file, poster: "howso/howso-0" + n + "-cover.jpg", name: "Episode " + n + " · " + name, short: name, client: q, desc: q + " One question, answered with labelled diagrams in about 90 seconds.", format: "9:16 · Season 2", dur, tall: true, num: "0" + n });
 
   const CLIPS = [
