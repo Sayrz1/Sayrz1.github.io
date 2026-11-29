@@ -35,9 +35,9 @@
     { track: "ugc", file: "sacseat-short.mp4", poster: "sacseat-short.jpg", name: "Podcast to short", client: "The Sacramento Seat, spec edit", desc: "An hour-long interview about homelessness, cut to 48 seconds. Six moments re-ordered into one argument, wide shots framed as a window with graphics underneath, captions that light up word by word, and the music drops out for the line that matters.", format: "9:16", dur: 48, tall: true },
 
     R(1, "rosie-oil.mp4", "Oil paint", "Palette-knife oil paint. Each new shot is painted over the last one."),
-    // R(3, "rosie-watercolour.mp4", "Watercolour", "Watercolour washes and wobbling ink lines, painted frame by frame."),  (render pending)
-    // R(4, "rosie-paper.mp4", "Paper cut-out", "Card, torn paper and split-pin puppets, moving in stop-motion steps."),  (render pending)
     R(2, "rosie-pixel.mp4", "Pixel art", "A world 270 pixels wide, with dithered night skies and game-style text boxes."),
+    R(3, "rosie-watercolour.mp4", "Watercolour", "Watercolour washes and wobbling ink lines, painted frame by frame."),
+    // R(4, "rosie-paper.mp4", "Paper cut-out", "Card, torn paper and split-pin puppets, moving in stop-motion steps."),  (render pending)
     // R(5, "rosie-flat.mp4", "Soft flat", "Rounded shapes, soft light and slow camera glides."),  (render pending)
 
     W("001", "world001-cold.mp4", "Cold", "being thought about keeps you warm.", "UK", 89.5),
