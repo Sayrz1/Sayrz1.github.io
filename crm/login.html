@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Greythorn CRM</title>
+  <meta name="description" content="Sign in to Greythorn CRM, the client system for Greythorn Chauffeurs.">
+  <meta name="theme-color" content="#15211C">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem("kw.prefs") || "{}"), d = document.documentElement;
+        var theme = p.theme || "system";
+        d.dataset.theme = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+        var hc = p.contrast || "system";
+        d.dataset.contrast = hc === "system" ? (matchMedia("(prefers-contrast: more)").matches ? "high" : "normal") : hc;
+        ["text", "font", "density", "links", "motion"].forEach(function (k) { if (p[k]) d.dataset[k] = p[k]; });
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="js/demo-server.js"></script>
+  <style>.demo{display:none}</style>
+</head>
+<body class="login-body">
+  <a class="skip-link" href="#email">Skip to sign in</a>
+  <div class="login">
+    <aside class="network" aria-label="About Greythorn CRM">
+      <a class="brand" href="login.html" aria-label="Greythorn CRM">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0F6B4E"/><path d="M22.5 11.2A7.5 7.5 0 1 0 24 17h-6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="brand-name">Greythorn</span><span class="brand-sub">Chauffeur CRM</span></span>
+      </a>
+      <div class="network-copy">
+        <p class="net-line">Every client, booking and invoice for Greythorn Chauffeurs.</p>
+        <p class="net-kicker">For the companies, hotels, planners and private clients we drive across the North West.</p>
+        <ul class="net-points">
+          <li><b>Know who to call.</b> Clients who have gone quiet rise to the top of your day.</li>
+          <li><b>Get paid on time.</b> Overdue invoices, one-click statements and PDF invoices with the right VAT.</li>
+          <li><b>Win the next account.</b> A pipeline from first call to signed contract.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="signin" id="main">
+      <div class="signin-inner">
+        <h1 class="signin-title">Sign in</h1>
+        <p class="signin-sub">This demo is private. Want a look? <a href="../#contact">Message me for the login details</a>.</p>
+
+        <div class="banner" id="notice" role="status" hidden></div>
+
+        <form id="form" class="form-stack" novalidate>
+          <div class="field" id="f-email">
+            <label for="email">Username</label>
+            <input class="input" id="email" name="email" type="text" autocomplete="username" spellcheck="false" aria-describedby="email-err">
+            <span class="error" id="email-err" hidden></span>
+          </div>
+          <div class="field" id="f-password">
+            <div class="label-row"><label for="password">Password</label><span class="caps" id="caps" hidden>Caps Lock is on</span></div>
+            <div class="pw">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-err">
+              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false"></button>
+            </div>
+            <span class="error" id="password-err" hidden></span>
+          </div>
+          <label class="check"><input type="checkbox" id="remember" name="remember"> Keep me signed in on this device for 14 days</label>
+          <button type="submit" class="btn primary signin-btn" id="submit">Sign in</button>
+        </form>
+
+        <section class="demo" aria-labelledby="demo-h">
+          <div class="demo-head">
+            <h2 id="demo-h">Demo accounts</h2>
+            <p>This is a demo, so nothing is checked: press <strong>Sign in</strong> with any details (or none) to enter as Sama, or pick a person below.</p>
+          </div>
+          <ul class="demo-list" id="demo-list" aria-busy="true">
+            <li class="skeleton" style="height:58px"></li><li class="skeleton" style="height:58px"></li>
+          </ul>
+        </section>
+
+        <p class="signin-foot">Every business, person and bank detail in this demo is invented. It runs entirely in your browser, and your changes stay on this device until you reset the demo in Settings.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

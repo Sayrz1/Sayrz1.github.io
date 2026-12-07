@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greythorn CRM</title>
+  <meta name="description" content="CRM for Greythorn Chauffeurs, Manchester.">
+  <meta name="theme-color" content="#15211C">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply saved display preferences before first paint (no flash of the wrong theme)
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem("kw.prefs") || "{}"), d = document.documentElement;
+        var theme = p.theme || "system";
+        d.dataset.theme = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+        var hc = p.contrast || "system";
+        d.dataset.contrast = hc === "system" ? (matchMedia("(prefers-contrast: more)").matches ? "high" : "normal") : hc;
+        ["text", "font", "density", "links", "motion"].forEach(function (k) { if (p[k]) d.dataset[k] = p[k]; });
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="js/demo-server.js"></script>
+  <script>if (!sessionStorage.getItem("gt.demo.session") && !localStorage.getItem("gt.demo.session")) location.replace("login.html");</script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to main content</a>
+  <div class="app" id="app">
+    <nav class="side" id="side" aria-label="Main">
+      <a class="brand" href="#/">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0F6B4E"/><path d="M22.5 11.2A7.5 7.5 0 1 0 24 17h-6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="brand-name">Greythorn</span><span class="brand-sub">Chauffeur CRM</span></span>
+      </a>
+      <div class="nav" id="nav"></div>
+      <div class="side-foot">
+        <button type="button" class="me" id="me" aria-haspopup="menu" aria-label="Your account"></button>
+        <div class="side-tools">
+          <button type="button" id="a11y-btn" aria-label="Display and accessibility" aria-haspopup="dialog" title="Display and accessibility"></button>
+          <button type="button" id="theme-btn" aria-label="Switch light or dark theme" title="Switch theme"></button>
+          <button type="button" id="keys-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"></button>
+        </div>
+      </div>
+    </nav>
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="btn icon ghost menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false"></button>
+        <button type="button" class="search-trigger" id="search-btn" aria-haspopup="dialog">
+          <span>Search clients, invoices, deals…</span><kbd>Ctrl K</kbd>
+        </button>
+        <div class="grow"></div>
+        <span class="top-date" id="top-date"></span>
+        <div class="actions" id="top-actions"></div>
+      </header>
+      <main class="view" id="view" tabindex="-1">
+        <div class="boot" aria-busy="true" aria-label="Loading">
+          <div class="skeleton" style="height:38px;width:320px"></div>
+          <div class="skeleton" style="height:96px"></div>
+          <div class="skeleton" style="height:320px"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title"></dialog>
+  <dialog class="palette" id="palette" aria-label="Search and commands"></dialog>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="announcer" aria-live="assertive"></div>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+  <noscript><p style="padding:24px">Greythorn CRM needs JavaScript switched on.</p></noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

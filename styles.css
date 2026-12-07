@@ -834,3 +834,7 @@ h1, h2, h3 { text-wrap: balance; }
   .pen-old::after { transform: scaleX(1) rotate(-1.5deg); transition: none; }
   .pen-new { background-size: 100% 40%; transition: none; }
 }
+
+/* Private demo note (Greythorn CRM) */
+.lock-note { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 550; color: var(--ink) !important; }
+.lock-note i { font-size: 1.1em; }

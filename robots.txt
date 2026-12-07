@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /crm/
 
 Sitemap: https://sayrz1.github.io/sitemap.xml
