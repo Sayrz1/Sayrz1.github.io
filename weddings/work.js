@@ -1,14 +1,14 @@
 // One entry per invitation. To take one off the page, set show: false. The order here is the order on the page.
 window.WORK = [
+  { id: 'swan', show: true, names: 'Safiya & Elias', act: 'Press the seal', bg: '#4b0f1e', ink: '#fbe6df', btn: '#f0b9b4', btnInk: '#3a0a16', lay: 'b',
+    kind: 'An English lake house', text: 'A leather envelope with a wax seal opens onto two swans. The page moves through the wedding day itself, from morning light to lanterns after dark.',
+    look: 'Reply, and a lantern with your name drifts out on the lake.', credit: 'a Webgency reel' },
   { id: 'clementine', show: true, names: 'Clementine & Arlo', act: 'Knock on the door', bg: '#f58fae', ink: '#3b0d3a', btn: '#2346d6', btnInk: '#ffffff', lay: 'a',
     kind: 'A wedding on their own London street', text: 'Knock, and the front door opens onto a stage of flowers, drapes and candles. A red bus carries the couple\'s story past pastel houses, then the same stage turns from noon to candlelight.',
     look: 'Reply, and your own candle lights.' },
   { id: 'starlite', show: true, names: 'June & Ray', act: 'Turn the key', bg: '#ef7340', ink: '#2b1a33', btn: '#2b1a33', btnInk: '#fff0d2', lay: 'a',
     kind: 'An American road trip', text: 'Scrolling is the gas pedal. Guests drive a finned convertible down Route 66, from sunset into neon, and pass every detail of the wedding on the way.',
     look: 'Reply, and your name goes up on the motel sign.' },
-  { id: 'swan', show: true, names: 'Safiya & Elias', act: 'Press the seal', bg: '#4b0f1e', ink: '#fbe6df', btn: '#f0b9b4', btnInk: '#3a0a16', lay: 'b',
-    kind: 'An English lake house', text: 'A leather envelope with a wax seal opens onto two swans. The page moves through the wedding day itself, from morning light to lanterns after dark.',
-    look: 'Reply, and a lantern with your name drifts out on the lake.', credit: 'a Webgency reel' },
   { id: 'limoni', show: true, names: 'Livia & Theo', act: 'Untie the ribbon', bg: '#1d46b4', ink: '#fffbe8', btn: '#f7cf2e', btnInk: '#14245c', lay: 'a',
     kind: 'The Amalfi Coast in thick oils', text: 'The whole invitation is one painting. Tilt the phone and light slides over the ridges of paint, while the coast turns from afternoon to midnight.',
     look: 'Guests sign their reply in wet paint.', credit: 'a reel by @thedigitalyes' },
