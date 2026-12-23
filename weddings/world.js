@@ -1,4 +1,4 @@
-// The red table in 3D. Scrolling moves the camera: envelope, whole table, one invitation at a time, then the visitor's own.
+// The purple table in 3D. Scrolling moves the camera: envelope, whole table, one invitation at a time, then the visitor's own.
 import * as T from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 const cv = $('#world'), N = list.length, body = document.body; let R;
@@ -9,7 +9,7 @@ function start() {
   let dirty = 60, pop = 0; const wake = (n = 50) => { dirty = Math.max(dirty, n); };
   let seed = 7; const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
   R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-  const S = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 80); S.background = new T.Color('#b52b15'); S.fog = new T.Fog('#b52b15', 16, 34);
+  const S = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 80); S.background = new T.Color('#5a1f55'); S.fog = new T.Fog('#5a1f55', 16, 34);
   const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .34; pm.dispose();
   const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
   const tex = (c, srgb) => { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -17,12 +17,12 @@ function start() {
   // low evening sun through a window with leaves outside
   const gobo = tex(paint(512, 512, (g, w) => { g.fillStyle = '#4a3a34'; g.fillRect(0, 0, w, w); g.filter = 'blur(5px)'; g.fillStyle = '#fff'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) g.fillRect(40 + i * 148, 40 + j * 148, 134, 134); g.fillStyle = '#4a3a34'; for (let i = 0; i < 70; i++) { const a = rnd(0, 6.3), x = rnd(230, 520), y = rnd(-10, 260) * (x / 520); g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(0, 0, rnd(9, 15), rnd(26, 40), 0, 0, 7); g.fill(); g.restore(); } }), true);
   const sun = new T.SpotLight('#ffe2bd', 430, 0, .62, .5, 1.6); sun.position.set(-9, 10, -7); sun.target.position.set(.4, 0, .6); sun.map = gobo; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.near = 4; sun.shadow.camera.far = 30; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; sun.shadow.radius = 5;
-  const fill = new T.HemisphereLight('#ffe9dc', '#7d1a0a', 1.15), key = new T.DirectionalLight('#fff4e8', 0); key.position.set(3, 9, 9); S.add(sun, sun.target, fill, key);
+  const fill = new T.HemisphereLight('#ffe9dc', '#3c1039', 1.15), key = new T.DirectionalLight('#fff4e8', 0); key.position.set(3, 9, 9); S.add(sun, sun.target, fill, key);
 
   // the cloth: soft folds and a linen weave
   const weave = tex(paint(256, 256, (g, w) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, w); for (let i = 0; i < w; i += 4) { const a = rnd(90, 175); g.fillStyle = `rgba(${a},${a},${a},.55)`; g.fillRect(i, 0, 2.4, w); const b = rnd(90, 175); g.fillStyle = `rgba(${b},${b},${b},.55)`; g.fillRect(0, i, w, 2.4); } })); weave.wrapS = weave.wrapT = T.RepeatWrapping; weave.repeat.set(34, 34);
   const cg = new T.PlaneGeometry(46, 46, 260, 260); cg.rotateX(-Math.PI / 2); { const p = cg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), far = clamp((Math.hypot(x * .8, z) - 4.4) / 5); const f = Math.sin(x * .55 + Math.sin(z * .34) * 1.9) * .5 + Math.sin(z * .8 + x * .42 + Math.sin(x * .7) * 1.2) * .5; p.setY(i, f * (.035 + far * .42) - .05 + Math.pow(Math.abs(Math.sin(x * .31 + z * .17)), 14) * .1 * far); } cg.computeVertexNormals(); }
-  const cloth = new T.Mesh(cg, new T.MeshStandardMaterial({ color: '#b52b15', roughness: .93, bumpMap: weave, bumpScale: 3 })); cloth.receiveShadow = true; S.add(cloth);
+  const cloth = new T.Mesh(cg, new T.MeshStandardMaterial({ color: '#5a1f55', roughness: .93, bumpMap: weave, bumpScale: 3 })); cloth.receiveShadow = true; S.add(cloth);
 
   // the phones
   const rr = (w, h, r) => { const s = new T.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
@@ -48,7 +48,7 @@ function start() {
   hinge.add(flap, flapIn, seal);
   const cardT = tex(Design.cv, true), CW = 2.02, CH = CW * 1.3, card = new T.Mesh(new T.BoxGeometry(CW, CH, .018), [0, 0, 0, 0, 1, 0].map(f => new T.MeshStandardMaterial({ map: f ? cardT : null, color: '#fff', roughness: .8, bumpMap: f ? grain : null, bumpScale: .3 }))); card.position.z = .052; card.castShadow = card.receiveShadow = true;
   env.add(back, lining, card, sideL, sideR, front, hinge); S.add(env);
-  let cd = new T.Color('#b52b15'); Design.on((st, C) => { cardT.needsUpdate = true; paper.color.set(C.p).multiplyScalar(.97); inner.color.set(C.x[0]); wax.color.set(C.i).lerp(new T.Color(C.x[0]), .25); card.material[0].color.set(C.p); cd.set(C.c); pop = 1; wake(); });
+  let cd = new T.Color('#5a1f55'); Design.on((st, C) => { cardT.needsUpdate = true; paper.color.set(C.p).multiplyScalar(.97); inner.color.set(C.x[0]); C.w ? wax.color.set(C.w) : wax.color.set(C.i).lerp(new T.Color(C.x[0]), .25); card.material[0].color.set(C.p); cd.set(C.c); pop = 1; wake(); });
 
   // petals
   const pg = new T.PlaneGeometry(.26, .34, 5, 6); { const p = pg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), v = (y + .17) / .34; p.setX(i, x * (.35 + Math.sin(v * 2.4) * .75)); p.setZ(i, x * x * 2.6 + (v - .4) ** 2 * .16); } pg.rotateX(-Math.PI / 2); pg.computeVertexNormals(); }
@@ -73,7 +73,7 @@ function start() {
   let secs; const measure = () => { const y = s => { const r = $(s).getBoundingClientRect(); return [r.top + scrollY, r.height]; }; secs = { all: y('#all'), pick: y('#pick'), yours: y('#yours') }; };
   const step = () => (secs.pick[1] - innerHeight) / N, at = i => secs.pick[0] + step() * (i + .5);
   let y = -1, cur = -1, mx = 0, my = 0, tx = 0, ty = 0, hov = -1, last = 0, idx = 0, film = null, shown = 1;
-  const ink = new T.Color(), bg = new T.Color(), RED = new T.Color('#a01f10');
+  const ink = new T.Color(), bg = new T.Color(), CLOTH = new T.Color('#4b1947');
 
   function show(i) { if (i === cur) return; cur = i; const w = list[i], c = $('.card'), s = c.parentElement.style; for (const [k, v] of Object.entries({ '--wi': w.ink, '--wbg': w.bg, '--wb': w.btn, '--wbi': w.btnInk, '--wf': face(w), '--m': `url(media/names_${w.id}.webp)` })) s.setProperty(k, v);
     $('#nm').textContent = w.names; $('#kd').textContent = w.kind; $('#tx').textContent = w.text; $('#openit').dataset.i = i; $('#openit').setAttribute('aria-label', `Open ${w.names}`); const a = $('.card .ar'); a.style.display = w.arabic ? '' : 'none'; a.setAttribute('aria-label', w.arabic || '');
@@ -98,7 +98,7 @@ function start() {
     const A = C.hero, B = C.table, P = C.pick, Q = C.mine, pan = tall ? clamp((y - vh) / (secs.pick[0] - vh * 1.95)) * PAN : 0, p = A.p.clone().lerp(V3(B.p.x, B.p.y, B.p.z + pan), a).lerp(P.p, b).lerp(Q.p, c), q = A.q.clone().slerp(B.q, a).slerp(P.q, b).slerp(Q.q, c); cam.fov = lerp(lerp(lerp(A.fov, B.fov, a), P.fov, b), Q.fov, c); cam.updateProjectionMatrix();
     cam.position.copy(p).add(V3(mx * .32 * (1 - b * .6), -my * .16, 0).applyQuaternion(q)); cam.quaternion.copy(q); cam.rotateY(mx * .018); cam.rotateX(my * .01);
     // colours: the cloth takes each invitation's own colour
-    bg.set(list[Math.floor(idx)].bg).lerp(ink.set(list[Math.min(N - 1, Math.ceil(idx))].bg), idx % 1); bg.lerp(RED, 1 - b).lerp(cd, c); cloth.material.color.copy(bg); S.background.copy(bg).multiplyScalar(.8); S.fog.color.copy(S.background); fill.groundColor.copy(bg);
+    bg.set(list[Math.floor(idx)].bg).lerp(ink.set(list[Math.min(N - 1, Math.ceil(idx))].bg), idx % 1); bg.lerp(CLOTH, 1 - b).lerp(cd, c); cloth.material.color.copy(bg); S.background.copy(bg).multiplyScalar(.8); S.fog.color.copy(S.background); fill.groundColor.copy(bg);
     sun.intensity = lerp(430, 330, b * (1 - c)); key.intensity = lerp(0, 1.1, Math.max(b, c)); fill.intensity = lerp(1.15, 1.6, b * (1 - c));
     cloth.position.y = petals.position.y = -2 * b * (1 - c); petals.position.y -= .5 * b * (1 - c); petals.visible = b < .98 || c > .02;
     // phones

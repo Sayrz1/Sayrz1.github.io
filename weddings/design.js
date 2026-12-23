@@ -1,10 +1,10 @@
 // "Make it yours": draws the visitor's card, and writes their choices into the email.
 const Design = (() => {
   const COLS = [
-    { n: 'Cherry and cream', c: '#b52b15', p: '#fff0e4', i: '#a3230f', x: ['#e8694a', '#f2a93b', '#5d7a3a'] },
-    { n: 'Forest and blush', c: '#14493a', p: '#ffdcd6', i: '#14493a', x: ['#d9536b', '#f08a7a', '#2f7a5c'] },
-    { n: 'Cobalt and lemon', c: '#1d46b4', p: '#ffe574', i: '#1a3a9c', x: ['#ffffff', '#f58a2c', '#2f6fe0'] },
     { n: 'Plum and lilac', c: '#4a1b52', p: '#e9d3f7', i: '#4a1b52', x: ['#9c4fb0', '#f2769b', '#6d57c4'] },
+    { n: 'Cherry and cream', c: '#b52b15', p: '#fff0e4', i: '#a3230f', x: ['#e8694a', '#f2a93b', '#5d7a3a'] },
+    { n: 'Forest and blush', c: '#14493a', p: '#ffdcd6', i: '#14493a', w: '#1f6b50', x: ['#d9536b', '#f08a7a', '#2f7a5c'] },
+    { n: 'Cobalt and lemon', c: '#1d46b4', p: '#ffe574', i: '#1a3a9c', x: ['#ffffff', '#f58a2c', '#2f6fe0'] },
     { n: 'Pink and red', c: '#ef86a8', p: '#fff4f2', i: '#c11d3a', x: ['#c11d3a', '#f7a8bd', '#f0683c'] },
     { n: 'Midnight and gold', c: '#171c3f', p: '#f4c95d', i: '#171c3f', x: ['#fff2cc', '#2c3a86', '#d9762b'] }
   ];
