@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding invitations by Sama Eldesouki</title>
+<meta name="claude:search" content="A portfolio of digital wedding invitations by Sama Eldesouki. Eight invitations lie on a red table in 3D. Open any of them on a phone with its own music and sounds, then try your own names, colours and lettering on an envelope.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Your invitation, your style. Digital wedding invitations designed and built by Sama Eldesouki, with every name, colour, picture, song and page yours to change.">
+<meta name="theme-color" content="#b52b15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b52b15'/%3E%3Cpath d='M5 10h22v14H5z' fill='%23fff0e4'/%3E%3Cpath d='M5 10l11 9 11-9' fill='none' stroke='%23b52b15' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/calistoga.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<main>
+  <section id="top">
+    <div class="words"><h1>Your invitation, your style</h1>
+    <p>Start from one of these eight or from nothing. The names, colours, pictures, music, story and pages are all yours to change.</p>
+    <div class="row"><a class="solid" href="#pick">See the invitations</a><a class="line" href="#yours">Try your names</a></div></div>
+  </section>
+  <section id="all"><div class="words"><h2>Eight couples, eight different worlds</h2><p>Each one tells its own story and opens on a phone, the way a guest would get it.</p></div></section>
+  <section id="pick" aria-label="The invitations">
+    <div class="stage">
+      <div class="card" aria-live="polite"><span class="ar" role="img"></span><h2 id="nm"></h2><h3 id="kd"></h3><p id="tx"></p>
+        <div class="row"><button class="solid" id="openit"><span class="pic"></span>Open it</button></div></div>
+      <div class="turn"><button class="line" id="prev">Previous</button><button class="line" id="next">Next</button></div>
+    </div>
+    <ul id="cards"></ul>
+  </section>
+  <section id="yours">
+    <div class="stage">
+      <div id="flat"></div>
+      <form id="make" autocomplete="off">
+        <h2>Now make it yours</h2>
+        <div class="two"><label>First name<input id="a" maxlength="16" value="Amelia"></label><label>Second name<input id="b" maxlength="16" value="Noah"></label></div>
+        <fieldset><legend>Colours</legend><div id="cols"></div></fieldset>
+        <fieldset><legend>Lettering</legend><div id="lets"></div></fieldset>
+        <fieldset><legend>Pattern</legend><div id="pats"></div></fieldset>
+        <p>This is a small taste. On your real invitation you can change everything else too: the story, the pages, the music, the language and the way it opens.</p>
+        <a class="solid" id="mail">Email Sama this design</a>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><p>Designed and built by Sama Eldesouki. The couples shown are made up.</p><a href="https://www.linkedin.com/in/samaeldesouki" rel="noopener">LinkedIn</a></footer>
+<dialog id="v" aria-labelledby="v-n" data-lenis-prevent>
+  <div class="who"><span class="ar" role="img"></span><h2 id="v-n"></h2></div>
+  <div class="phone"><div class="glass"><video muted playsinline preload="auto"></video><div id="roll" tabindex="0" role="region"><div id="long"></div></div><span id="thumb"></span><div id="tip" aria-live="polite"><i></i><b></b></div></div></div>
+  <div class="say"><h3></h3><p class="tx"></p><p class="lk"></p><p class="mine">Like it? Yours can look nothing like it. Every part can be changed.</p><p class="cr"></p><div class="do"><button class="solid" id="shut">Put it back</button><button class="solid" id="snd" aria-pressed="true">Sound on</button></div></div>
+</dialog>
+<script src="work.js"></script><script src="tours.js"></script><script src="sound.js"></script><script src="vendor/lenis.min.js"></script><script src="page.js"></script><script src="design.js"></script><script type="module" src="world.js"></script>
+</body>
+</html>
