@@ -51,6 +51,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-betwe
  .solid,.line{padding:16px 13px 15px}.row{gap:9px}fieldset>div{gap:7px}#cols label span{width:47px}#pats label span,#lets label span{padding:0 12px;font-size:1.05rem}
  .card{left:22px;right:22px;width:auto;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));translate:none}.card h2{font-size:clamp(2.2rem,10.5vw,3rem)}.card h3{font-size:1.3rem;margin-top:6px}.card #tx{display:none}.card .row{margin-top:14px}.card .ar{position:absolute;width:1px;height:1px;overflow:hidden}
  .turn{right:22px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ #all{height:245svh}#all .words{position:static}
  #yours{height:auto;padding-top:46svh}#yours .stage{position:relative;height:auto;overflow:visible}#make{position:relative;inset:auto;right:auto;top:auto;translate:none;width:auto;border-radius:20px 20px 0 0;padding:26px 20px 30px}#make h2{font-size:2.3rem}
 }
 @media(min-width:821px) and (max-height:700px){#yours{height:auto}#yours .stage{position:relative;height:auto;overflow:visible}#make{position:relative;top:auto;right:auto;translate:none;margin:30px max(5vw,calc((100vw - 1560px)/2)) 30px auto}}
@@ -68,8 +69,8 @@ footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-betwe
 #v[open]{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5vw}
 .phone{position:relative;height:min(92svh,980px);aspect-ratio:390/844;border-radius:calc(min(92svh,980px)*.04);background:#0c0b10;padding:8px;box-shadow:0 0 0 2px #ffffff2e,0 50px 70px -28px #000a}
 .glass{position:relative;width:100%;height:100%;border-radius:calc(min(92svh,980px)*.032);overflow:hidden;background:#0c0b10}
-.glass video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#roll{position:absolute;inset:0;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer;outline-offset:-4px}#roll::-webkit-scrollbar{display:none}.free #roll{overflow-y:auto;cursor:grab}
+.glass video,.glass canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#roll{-webkit-overflow-scrolling:touch;touch-action:pan-y;position:absolute;inset:0;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;cursor:pointer;outline-offset:-4px}#roll::-webkit-scrollbar{display:none}.free #roll{overflow-y:auto;cursor:grab}
 #thumb{position:absolute;right:5px;top:8px;width:5px;height:64px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px #0006;opacity:0;transition:opacity .4s;pointer-events:none}.free #thumb{opacity:.92}
 #tip{position:absolute;left:50%;bottom:7%;translate:-50% 0;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 14px;border-radius:14px;background:#141018;color:#fff;font-weight:600;font-size:1.12rem;line-height:1.15;white-space:nowrap;box-shadow:0 14px 26px -8px #000b;pointer-events:none;opacity:0;transition:opacity .35s,transform .5s var(--out);transform:translateY(24px)}#tip.on{opacity:1;transform:none}
 #tip i{position:relative;width:26px;height:46px;border-radius:13px;border:2px solid #ffffffb3;flex:none}#tip i::after{content:"";position:absolute;left:5px;bottom:5px;width:12px;height:12px;border-radius:50%;background:#fff;animation:swipe 1.5s cubic-bezier(.5,0,.2,1) infinite}
@@ -84,7 +85,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-betwe
 }
 /* On a phone the invitation is the whole screen */
 @media(max-width:600px){
- .card{left:0;right:0;bottom:0;padding:120px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--wbg) 46%);pointer-events:none}.card button{pointer-events:auto}
+ .card{left:0;right:0;bottom:0;padding:84px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--wbg) 52%);pointer-events:none}.card button{pointer-events:auto}
  .phone{position:absolute;inset:0;aspect-ratio:auto}.phone,.glass{border-radius:0}.glass{background:var(--bg)}
  .do{position:absolute;inset:calc(10px + env(safe-area-inset-top)) 10px auto;padding:0;z-index:1;pointer-events:none}.do .solid{pointer-events:auto;padding:14px 16px 13px;font-size:1rem;background:var(--b)!important;color:var(--bi)!important;box-shadow:0 6px 16px -4px #000a!important}
 }

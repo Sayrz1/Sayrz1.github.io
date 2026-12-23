@@ -30,7 +30,7 @@ function start() {
   const scrG = new T.ShapeGeometry(rr(PW, PH, .15), 14); { const p = scrG.attributes.position, u = scrG.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / PW + .5, p.getY(i) / PH + .5); }
   const sqG = new T.PlaneGeometry(PW, PH);
   const caseM = new T.MeshStandardMaterial({ color: '#19161c', metalness: .85, roughness: .32 }), load = new T.TextureLoader();
-  const SPOT = [[-4.5, -1.7, .16], [-1.65, -1.95, -.09], [1.25, -1.65, .1], [4.2, -1.9, -.14], [-4.25, 1.85, -.12], [-1.3, 1.6, .13], [1.6, 1.95, -.07], [4.45, 1.65, .11]], SPOTM = [[-1.05, -4.7, .1], [1.0, -4.9, -.08], [-1.1, -1.6, -.09], [1.05, -1.75, .1], [-1.0, 1.5, .1], [1.1, 1.35, -.1], [-1.1, 4.6, -.08], [1.0, 4.45, .09]];
+  const SPOT = [[-4.5, -1.7, .16], [-1.65, -1.95, -.09], [1.25, -1.65, .1], [4.2, -1.9, -.14], [-4.25, 1.85, -.12], [-1.3, 1.6, .13], [1.6, 1.95, -.07], [4.45, 1.65, .11]], SPOTM = [[-.76, -4.72, .035], [.77, -4.5, -.03], [-.77, -1.6, -.03], [.76, -1.38, .035], [-.76, 1.52, .03], [.77, 1.74, -.035], [-.77, 4.64, -.03], [.76, 4.86, .03]];
   const DEAL = [[-1.2, -7.4, .1], [.75, -5.1, -.12], [2.5, -3.5, .12], [4.7, -3.0, -.1], [5.3, -.1, .16], [5.7, 3.0, -.2], [1.5, 4.55, .5], [-4.4, -8, -.2]], DEALM = [[-1.25, 6.1, .16], [.75, 6.5, -.12], [-5, 1, .5], [5, 0, -.5], [-5, 4, .6], [5, 4, -.6], [-5, 8, .4], [5, 8, -.4]];
   const phones = list.map((w, i) => { const g = new T.Group(), m = new T.MeshPhysicalMaterial({ color: '#fff', roughness: .5, clearcoat: 1, clearcoatRoughness: .06, emissive: '#fff', emissiveIntensity: .3 }), s = new T.Mesh(scrG, m), b = new T.Mesh(bodyG, caseM); s.position.z = .028; b.castShadow = s.receiveShadow = true; g.add(b, s); g.userData.i = i; S.add(g);
     const p = { g, m, s, b, i, w, hover: 0 }; load.load(`media/${w.id}_closed.webp`, t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; p.still = t; m.map = m.emissiveMap = t; m.needsUpdate = true; R.initTexture(t); wake(); }); return p; });
@@ -53,15 +53,16 @@ function start() {
   // petals
   const pg = new T.PlaneGeometry(.26, .34, 5, 6); { const p = pg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), v = (y + .17) / .34; p.setX(i, x * (.35 + Math.sin(v * 2.4) * .75)); p.setZ(i, x * x * 2.6 + (v - .4) ** 2 * .16); } pg.rotateX(-Math.PI / 2); pg.computeVertexNormals(); }
   const PN = 130, petals = new T.InstancedMesh(pg, new T.MeshStandardMaterial({ roughness: .7, side: T.DoubleSide }), PN), o = new T.Object3D(), PC = ['#ffd9d2', '#f78f8a', '#ffb35c', '#fff1e2', '#ec5a72'];
-  for (let i = 0; i < PN; i++) { let px, pz; do { const r = Math.pow(rnd(), .7) * 9.5, a = rnd(0, 6.3); px = Math.cos(a) * r; pz = Math.sin(a) * r * .8 + .4; } while (innerWidth < 700 ? Math.abs(px) < 2.6 && pz < .9 && pz > -4 : px < .2 && px > -7 && pz > -2.6 && pz < 3.6); o.position.set(px, .03, pz); o.rotation.set(rnd(-.3, .3), rnd(0, 6.3), rnd(-.3, .3)); o.scale.setScalar(rnd(.6, 1.15)); o.updateMatrix(); petals.setMatrixAt(i, o.matrix); petals.setColorAt(i, new T.Color(PC[Math.floor(rnd(0, 5))])); } petals.castShadow = petals.receiveShadow = true; S.add(petals);
+  for (let i = 0; i < PN; i++) { let px, pz; do { const r = Math.pow(rnd(), .7) * 9.5, a = rnd(0, 6.3); px = Math.cos(a) * r; pz = Math.sin(a) * r * .8 + .4; } while (innerWidth / innerHeight < .82 ? Math.abs(px) < (pz < -1 ? 9 : 1.62) && pz < 6.6 : px < .2 && px > -7 && pz > -2.6 && pz < 3.6); o.position.set(px, .03, pz); o.rotation.set(rnd(-.3, .3), rnd(0, 6.3), rnd(-.3, .3)); o.scale.setScalar(rnd(.6, 1.15)); o.updateMatrix(); petals.setMatrixAt(i, o.matrix); petals.setColorAt(i, new T.Color(PC[Math.floor(rnd(0, 5))])); } petals.castShadow = petals.receiveShadow = true; S.add(petals);
 
   // ---- where everything stands at each part of the page
-  let W, H, tall, full, C = {}; const rig = new T.PerspectiveCamera();
+  const ROW = -5.0, PAN = 9.6; // on a phone the camera travels down the two columns, this far
+  let W, H, tall, full, sharp = 1, slow = .012, C = {}; const began = performance.now(); const rig = new T.PerspectiveCamera();
   const look = (p, t, fov) => { rig.position.copy(p); rig.up.set(0, 1, 0); rig.lookAt(t); return { p: p.clone(), q: rig.quaternion.clone(), fov }; };
   function size() { W = innerWidth; H = cv.clientHeight; tall = W / H < .82; full = tall && W <= 600; // on a phone the invitation itself fills the screen, with no phone drawn round it
-    const asp = W / H, k = tall ? 1 : clamp(1.7 / asp, 1, 1.75); R.setPixelRatio(Math.min(devicePixelRatio, tall ? 1.75 : 1.6)); R.setSize(W, H, false); cam.aspect = asp;
+    const asp = W / H, k = tall ? 1 : clamp(1.7 / asp, 1, 1.75); R.setPixelRatio(Math.min(devicePixelRatio, 2.5) * sharp); R.setSize(W, H, false); cam.aspect = asp;
     C.hero = tall ? look(V3(0, 9.2, 11.2), V3(0, 0, 1.7), 34) : look(V3(-.5, 5.2 * k, 9.2 * k), V3(-.35, 0, .1), 32);
-    C.table = tall ? look(V3(0, 23.5, 3.6), V3(0, 0, -1.7), 36) : look(V3(0, 13 * k, 6.6 * k), V3(0, 0, -.85), 32);
+    C.table = tall ? look(V3(0, 10.3, ROW + 1.5), V3(0, 0, ROW), 36) : look(V3(0, 13 * k, 6.6 * k), V3(0, 0, -.85), 32);
     C.pick = look(V3(0, 6.6, 10.4), V3(0, 1.2, 0), 32); C.mine = look(V3(0, 5.6, 10.8), V3(0, 1, 0), 32); wake(); }
   const M = new T.Matrix4(), one = V3(1, 1, 1), E = new T.Euler();
   // a pose given in front of a camera: x and y as parts of the visible half width and height, d away
@@ -82,7 +83,10 @@ function start() {
     const v = document.createElement('video'); v.muted = v.playsInline = true; v.src = `media/${list[i].id}_peek.mp4`; const f = film = { i, v }; v.onplaying = () => { if (film !== f || f.t) return; f.t = new T.VideoTexture(v); f.t.colorSpace = T.SRGBColorSpace; const m = phones[i].m; m.map = m.emissiveMap = f.t; m.needsUpdate = true; }; f.go = setTimeout(() => film === f && v.play().catch(() => { }), 650); }
 
   function frame(now) {
-    requestAnimationFrame(frame); lenis?.raf(now); const dt = Math.min(.05, (now - last) / 1000); last = now; if ($('#v').open || document.hidden) { film?.v.pause(); return; }
+    requestAnimationFrame(frame); lenis?.raf(now); const dt = Math.min(.05, (now - last) / 1000); last = now;
+    // if a phone cannot keep up, give away a little sharpness
+    if (dirty > 2 && now - began > 4000 && dt < .05) { slow = slow * .95 + dt * .05; if (slow > .024 && sharp > .6) { sharp = Math.max(.6, sharp * .82); slow = .014; size(); } }
+    if ($('#v').open || document.hidden) { film?.v.pause(); return; }
     if (film?.t && film.v.paused && !film.v.ended) film.v.play().catch(() => { });
     if (Math.abs(scrollY - y) > .2) { y = scrollY; wake(); } if (film?.t && !film.v.paused) wake(2); mx += (tx - mx) * Math.min(1, dt * 4); my += (ty - my) * Math.min(1, dt * 4); if (Math.abs(tx - mx) + Math.abs(ty - my) > .002) wake(2);
     if (dirty-- <= 0) { dirty = 0; return; }
@@ -91,7 +95,7 @@ function start() {
     const raw = clamp((y - secs.pick[0]) / step() - .5, 0, N - 1), fl = Math.floor(raw), fr = raw - fl; idx = fl + smooth((fr - .24) / .52); const near = Math.round(idx); show(near); play(b > .8 && c < .2 ? near : -1);
     S.fog.near = lerp(16, 30, a * (1 - b)); S.fog.far = lerp(34, 56, a * (1 - b)); const cs = clamp(1 - c * 4); if (cs !== shown) { shown = cs; for (const e of ['.card', '.turn']) { $(e).style.opacity = cs; $(e).style.visibility = cs ? '' : 'hidden'; } } const wd = $('#all .words').style; wd.opacity = clamp((a - .86) * 8) * clamp(1 - b * 7); wd.visibility = wd.opacity > 0 ? '' : 'hidden';
     // camera
-    const A = C.hero, B = C.table, P = C.pick, Q = C.mine, p = A.p.clone().lerp(B.p, a).lerp(P.p, b).lerp(Q.p, c), q = A.q.clone().slerp(B.q, a).slerp(P.q, b).slerp(Q.q, c); cam.fov = lerp(lerp(lerp(A.fov, B.fov, a), P.fov, b), Q.fov, c); cam.updateProjectionMatrix();
+    const A = C.hero, B = C.table, P = C.pick, Q = C.mine, pan = tall ? clamp((y - vh) / (secs.pick[0] - vh * 1.95)) * PAN : 0, p = A.p.clone().lerp(V3(B.p.x, B.p.y, B.p.z + pan), a).lerp(P.p, b).lerp(Q.p, c), q = A.q.clone().slerp(B.q, a).slerp(P.q, b).slerp(Q.q, c); cam.fov = lerp(lerp(lerp(A.fov, B.fov, a), P.fov, b), Q.fov, c); cam.updateProjectionMatrix();
     cam.position.copy(p).add(V3(mx * .32 * (1 - b * .6), -my * .16, 0).applyQuaternion(q)); cam.quaternion.copy(q); cam.rotateY(mx * .018); cam.rotateX(my * .01);
     // colours: the cloth takes each invitation's own colour
     bg.set(list[Math.floor(idx)].bg).lerp(ink.set(list[Math.min(N - 1, Math.ceil(idx))].bg), idx % 1); bg.lerp(RED, 1 - b).lerp(cd, c); cloth.material.color.copy(bg); S.background.copy(bg).multiplyScalar(.8); S.fog.color.copy(S.background); fill.groundColor.copy(bg);
