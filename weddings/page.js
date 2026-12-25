@@ -1,8 +1,5 @@
 const list = WORK.filter(w => w.show), $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(hover:none)').matches;
-const LEAN = [-3, 2, -1.6, 2.6, -2.2, 1.8, -2.8], DROP = [8, -10, 6, -6, 10, -8, 5], SIZE = { clementine: '1.3rem', starlite: '1.1rem', swan: '1.75rem', limoni: '1.4rem', playhouse: '1.2rem', naranjos: '1.45rem' };
 const face = w => w.arabic ? 'f-arabic' : 'f-' + w.id;
-document.body.style.setProperty('--n', list.length);
-$('#cards').innerHTML = list.map((w, i) => `<li style="--i:${i}"><button data-i="${i}" aria-label="Pick up ${w.names}, ${w.kind}" style="--r:${LEAN[i % 7]}deg;--y:${DROP[i % 7]}px;--f:${face(w)};--fs:${SIZE[w.id] || "1.5rem"}"><span class="pic"><img src="media/${w.id}_closed.webp" width="585" height="1266" alt="" loading="lazy"></span><span class="nm">${w.names}</span></button></li>`).join('');
 
 // ---- one invitation: the real thing, running in the phone. site/i/<id> is made by tools/invites.mjs
 const V = $('#v'), glass = $('.glass'), poster = $('#poster'), TALL = 844, THIN = 390;
@@ -39,9 +36,22 @@ addEventListener('resize', fit);
 async function put() {
   if (!live) return; live = false; job++; if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
   frame?.remove(); frame = null; V.classList.remove('on'); // taking the frame away also stops its music
-  const b = card; if (!calm) { if (b.id !== 'openit') b.scrollIntoView({ block: 'nearest' }); const r = b.querySelector('.pic').getBoundingClientRect(); V.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 380, fill: 'forwards' }); if (innerWidth > 600) await fly(r, true).finished.catch(() => { }); else await new Promise(f => setTimeout(f, 380)); }
+  const b = card; if (!calm) { b.scrollIntoView({ block: 'nearest' }); const r = b.querySelector('.pic').getBoundingClientRect(); V.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 380, fill: 'forwards' }); if (innerWidth > 600) await fly(r, true).finished.catch(() => { }); else await new Promise(f => setTimeout(f, 380)); }
   V.close(); V.getAnimations({ subtree: true }).forEach(a => a.cancel()); document.documentElement.style.overflow = ''; b.classList.remove('away'); b.focus({ preventScroll: true }); window.lenis?.start();
 }
 $('#shut').onclick = put; V.addEventListener('cancel', e => { e.preventDefault(); put(); });
-$('#cards').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !live) pick(b); });
+$('#cards').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && !live) pick(document.querySelector(`.card[data-i="${b.dataset.i}"]`)); });
 if (touch) $('#shut').textContent = 'Close';
+
+
+// ---- the table: smooth scrolling, flowers that sit above the cloth, and cards laid as you reach them
+const lenis = window.lenis = !calm && !touch && window.Lenis ? new Lenis({ lerp: .1, anchors: true }) : null;
+const seats = document.querySelectorAll('.seat');
+if (calm || !window.IntersectionObserver) seats.forEach(s => s.classList.add('in'));
+else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' }); seats.forEach(s => io.observe(s)); }
+if (lenis) {
+  const top = $('.flowers'), LIFT = 1.035, high = matchMedia('(min-width:1001px)'); // things nearer the eye grow from the middle of the screen
+  const lift = () => { const c = scrollY + innerHeight / 2; top.style.transform = high.matches ? `translate3d(0,${(-c * (LIFT - 1)).toFixed(1)}px,0) scale(${LIFT})` : ''; };
+  lenis.on('scroll', lift); addEventListener('resize', lift); lift();
+  (function run(t) { lenis.raf(t); requestAnimationFrame(run); })(0);
+}

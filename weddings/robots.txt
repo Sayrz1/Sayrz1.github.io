@@ -1,0 +1,7 @@
+# Wedding invitations by Sama Eldesouki
+# Crawlers only obey the robots.txt at the top of a domain, so this file takes effect
+# once the site has its own domain. Until then https://sayrz1.github.io/robots.txt applies.
+User-agent: *
+Allow: /
+
+Sitemap: https://sayrz1.github.io/weddings/sitemap.xml

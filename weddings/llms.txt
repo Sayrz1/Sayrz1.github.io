@@ -1,0 +1,22 @@
+# Wedding invitations by Sama Eldesouki
+
+> Digital wedding invitations, designed and built by Sama Eldesouki in the UK. Each invitation is a web page that guests open on their phone. The names, colours, pictures, music, story, language and way it opens can all be changed for the couple.
+
+The couples, dates and venues in the samples are invented. They are not real weddings or client work.
+
+To ask about an invitation, email s.ayrzpersonal@gmail.com.
+
+## The portfolio
+
+- [Portfolio page](https://sayrz1.github.io/weddings/): see every sample, open it, and try your own names, colours and lettering
+
+## Sample invitations
+
+- [Safiya & Elias](https://sayrz1.github.io/weddings/i/swan/index.html): An English lake house. A leather envelope with a wax seal opens onto two swans. The page moves through the wedding day itself, from morning light to lanterns after dark. Reply, and a lantern with your name drifts out on the lake.
+- [Clementine & Arlo](https://sayrz1.github.io/weddings/i/clementine/index.html): A wedding on their own London street. Knock, and the front door opens onto a stage of flowers, drapes and candles. A red bus carries the couple's story past pastel houses, then the same stage turns from noon to candlelight. Reply, and your own candle lights.
+- [June & Ray](https://sayrz1.github.io/weddings/i/starlite/index.html): An American road trip. Scrolling is the gas pedal. Guests drive a finned convertible down Route 66, from sunset into neon, and pass every detail of the wedding on the way. Reply, and your name goes up on the motel sign.
+- [Livia & Theo](https://sayrz1.github.io/weddings/i/limoni/index.html): The Amalfi Coast in thick oils. The whole invitation is one painting. Tilt the phone and light slides over the ridges of paint, while the coast turns from afternoon to midnight. Guests sign their reply in wet paint.
+- [Sultan & Noura](https://sayrz1.github.io/weddings/i/khaleeji/index.html): A Kuwaiti pearl story. An oyster rests on woven Sadu. Inside is a watercolour sea, a dhow under a pearl moon, and the family story told aloud in Arabic. The details arrive as a boarding pass.
+- [Rosalind & Hal](https://sayrz1.github.io/weddings/i/playhouse/index.html): A paper theatre in Bath. The velvet goes up on a toy theatre, and the couple's story plays in acts: a rainy foyer, a broken boat, then the wedding day as a playbill. Your reply prints as a theatre ticket.
+- [Inés & Adam](https://sayrz1.github.io/weddings/i/naranjos/index.html): An orange garden in Granada. Linen curtains part on an aisle of orange trees, engraved like an old botanical print. Walk it to the gates, then rub the misted glass to meet the couple. A swallow flies your reply away.
+- [Youssef & Mariam](https://sayrz1.github.io/weddings/i/egyptian/index.html): An evening on the Nile. A lotus opens on patterned Khayamiya cloth. Behind it, a felucca crosses the river under Cairo Tower with jasmine along the sail. Narrated in Egyptian Arabic, with a ferry ticket for the details.
