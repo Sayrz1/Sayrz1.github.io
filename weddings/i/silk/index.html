@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Helena & Laurence, 12 June 2027</title>
+<meta name="description" content="Helena Ashby and Laurence Wray are getting married in London on Saturday 12 June 2027. Draw back the silk.">
+<meta property="og:title" content="Helena & Laurence"><meta property="og:description" content="Saturday 12 June 2027, London. Draw back the silk.">
+<meta name="theme-color" content="#d9cbbb"><link rel="icon" href="data:,">
+<link rel="preload" href="fonts/LibreCaslonDisplay-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#reply">Skip to the reply</a>
+<canvas id="table" aria-hidden="true"></canvas>
+<button id="pull"><span>Draw back the silk</span></button>
+<main>
+  <section id="open"><div id="hero"><p class="hl" data-h="0"></p><h1></h1><p class="hl" data-h="1"></p><p class="hl" data-h="2"></p><p id="heroDate"></p><p id="heroPlace"></p></div><a class="btn" id="more" href="#date">See the details</a></section>
+  <section id="date"><div class="stick"><div class="stage" role="img" id="daysArt"></div><div class="card ticket"><p class="until">days until</p><h2><span id="dName"></span> <span id="dDate"></span></h2><p id="dHour"></p><div class="btns"><button class="btn" id="cal" aria-expanded="false" aria-controls="calmenu">Add to calendar</button></div><div class="btns" id="calmenu" hidden><a class="link" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="link" id="ics">Apple or Outlook</button></div></div></div></section>
+  <section id="place"><div class="stick flip"><div class="stage" role="img" aria-label="A front door drawn in pearls"></div><div class="card liner"><h2 id="vName"></h2><p id="vAddr"></p><div class="tabs" role="tablist" aria-label="Getting there" id="ways"></div><p id="way" role="tabpanel" aria-live="polite"></p><div class="btns"><a class="btn" id="map" target="_blank" rel="noopener">Directions</a></div></div></div></section>
+  <section id="wear"><div class="stick"><div class="stage" role="img" aria-label="A pearl necklace"></div><div class="card"><h2></h2><p class="words"></p><div id="swatches" role="group" aria-label="Colours"></div><p id="wearNote" aria-live="polite"></p></div></div></section>
+  <section id="know"><div class="stick flip"><div class="stage" role="img" aria-label="A bow drawn in pearls"></div><div class="card folded"><h2>Good to know</h2><div class="tabs grid" role="tablist" aria-label="Good to know" id="facts"></div><p id="fact" role="tabpanel" aria-live="polite"></p></div></div></section>
+  <section id="day"><div class="stick"><div class="stage" role="img" id="clockArt"></div><div class="card programme"><h2>The day</h2><ol id="hours"></ol></div></div></section>
+  <section id="reply"><div class="flow flip"><div class="stage" role="img" aria-label="Your initials in pearls"></div>
+    <div class="card" id="formbox"><h2>Will you join us?</h2><p class="words" id="by"></p>
+      <form id="form" novalidate>
+        <div class="f"><label for="gName">Your name</label><input id="gName" autocomplete="name" maxlength="50" aria-describedby="nameErr"><p class="err" id="nameErr" role="alert"></p></div>
+        <fieldset class="f"><legend>Can you come?</legend><div class="pick two"><label><input type="radio" name="yes" value="y" checked><span>With pleasure</span></label><label><input type="radio" name="yes" value="n"><span>Sadly, no</span></label></div></fieldset>
+        <div id="ifYes"><div class="f step"><span id="seatsLbl">Seats</span><div><button type="button" id="less" aria-label="One seat fewer">&minus;</button><output id="many" aria-labelledby="seatsLbl">1</output><button type="button" id="moreSeats" aria-label="One more seat">+</button></div></div>
+        <fieldset class="f"><legend>Main course</legend><div class="pick" id="menu"></div></fieldset>
+        <div class="f"><label for="diet">Anything you can't eat?</label><input id="diet"></div>
+        <div class="f"><label for="song">A song for the band</label><input id="song"></div></div>
+        <div class="f"><label for="msg">A note for us</label><textarea id="msg" rows="2"></textarea></div>
+        <button class="btn big">Seal my reply</button>
+      </form></div>
+    <div class="card" id="done" tabindex="-1" hidden><h2 id="doneHead"></h2><p id="doneText"></p><div class="btns"><a class="btn" id="send" target="_blank" rel="noopener">Send my reply</a><button class="link" id="again">Change something</button></div><p id="sent" aria-live="polite"></p></div>
+  </div></section>
+  <section id="end"><div class="stick"><div class="stage" role="img" aria-label="Two wedding rings drawn in pearls"></div><div class="card small"><h2>See you in June</h2><p id="sign"></p><div class="btns"><button class="btn" id="share">Share</button><button class="link" id="replay">Cover it up again</button></div><p id="shared" aria-live="polite"></p></div></div></section>
+</main>
+<a id="tab" class="btn" href="#reply">Reply</a>
+<button id="sound" aria-label="Music" aria-pressed="true"><i></i><i></i><i></i></button>
+<script src="vendor/gsap.min.js"></script><script src="vendor/lenis.min.js"></script><script src="config.js"></script><script src="sound.js"></script><script src="silk.js"></script><script src="app.js"></script>
+</body></html>
