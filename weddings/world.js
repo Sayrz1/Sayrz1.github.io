@@ -72,27 +72,22 @@ function start() {
 
   let secs; const measure = () => { const y = s => { const r = $(s).getBoundingClientRect(); return [r.top + scrollY, r.height]; }; secs = { all: y('#all'), pick: y('#pick'), yours: y('#yours') }; };
   const step = () => (secs.pick[1] - innerHeight) / N, at = i => secs.pick[0] + step() * (i + .5);
-  let y = -1, cur = -1, mx = 0, my = 0, tx = 0, ty = 0, hov = -1, last = 0, idx = 0, film = null, shown = 1;
+  let y = -1, cur = -1, mx = 0, my = 0, tx = 0, ty = 0, hov = -1, last = 0, idx = 0, shown = 1;
   const ink = new T.Color(), bg = new T.Color(), CLOTH = new T.Color('#4b1947');
 
   function show(i) { if (i === cur) return; cur = i; const w = list[i], c = $('.card'), s = c.parentElement.style; for (const [k, v] of Object.entries({ '--wi': w.ink, '--wbg': w.bg, '--wb': w.btn, '--wbi': w.btnInk, '--wf': face(w), '--m': `url(media/names_${w.id}.webp)` })) s.setProperty(k, v);
     $('#nm').textContent = w.names; $('#kd').textContent = w.kind; $('#tx').textContent = w.text; $('#openit').dataset.i = i; $('#openit').setAttribute('aria-label', `Open ${w.names}`); const a = $('.card .ar'); a.style.display = w.arabic ? '' : 'none'; a.setAttribute('aria-label', w.arabic || '');
     $('#prev').disabled = !i; $('#next').disabled = i === N - 1; c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); }
-  // the invitation in front plays its opening once, silently
-  function play(i) { if (film && film.i === i) return; if (film) { film.v.pause(); film.v.removeAttribute('src'); film.v.load(); film.t?.dispose(); const p = phones[film.i]; p.m.map = p.m.emissiveMap = p.still || null; film = null; } if (i < 0) return;
-    const v = document.createElement('video'); v.muted = v.playsInline = true; v.src = `media/${list[i].id}_peek.mp4`; const f = film = { i, v }; v.onplaying = () => { if (film !== f || f.t) return; f.t = new T.VideoTexture(v); f.t.colorSpace = T.SRGBColorSpace; const m = phones[i].m; m.map = m.emissiveMap = f.t; m.needsUpdate = true; }; f.go = setTimeout(() => film === f && v.play().catch(() => { }), 650); }
-
   function frame(now) {
     requestAnimationFrame(frame); lenis?.raf(now); const dt = Math.min(.05, (now - last) / 1000); last = now;
     // if a phone cannot keep up, give away a little sharpness
     if (dirty > 2 && now - began > 4000 && dt < .05) { slow = slow * .95 + dt * .05; if (slow > .024 && sharp > .6) { sharp = Math.max(.6, sharp * .82); slow = .014; size(); } }
-    if ($('#v').open || document.hidden) { film?.v.pause(); return; }
-    if (film?.t && film.v.paused && !film.v.ended) film.v.play().catch(() => { });
-    if (Math.abs(scrollY - y) > .2) { y = scrollY; wake(); } if (film?.t && !film.v.paused) wake(2); mx += (tx - mx) * Math.min(1, dt * 4); my += (ty - my) * Math.min(1, dt * 4); if (Math.abs(tx - mx) + Math.abs(ty - my) > .002) wake(2);
+    if ($('#v').open || document.hidden) return;
+    if (Math.abs(scrollY - y) > .2) { y = scrollY; wake(); } mx += (tx - mx) * Math.min(1, dt * 4); my += (ty - my) * Math.min(1, dt * 4); if (Math.abs(tx - mx) + Math.abs(ty - my) > .002) wake(2);
     if (dirty-- <= 0) { dirty = 0; return; }
     const vh = innerHeight, a = smooth((y - vh * .06) / (vh * .84)), b = smooth((y - (secs.pick[0] - vh * .95)) / (vh * .95)), c = smooth((y - (secs.yours[0] - vh * .9)) / (vh * .9));
     // each invitation holds still for a while before the next arrives
-    const raw = clamp((y - secs.pick[0]) / step() - .5, 0, N - 1), fl = Math.floor(raw), fr = raw - fl; idx = fl + smooth((fr - .24) / .52); const near = Math.round(idx); show(near); play(b > .8 && c < .2 ? near : -1);
+    const raw = clamp((y - secs.pick[0]) / step() - .5, 0, N - 1), fl = Math.floor(raw), fr = raw - fl; idx = fl + smooth((fr - .24) / .52); const near = Math.round(idx); show(near);
     S.fog.near = lerp(16, 30, a * (1 - b)); S.fog.far = lerp(34, 56, a * (1 - b)); const cs = clamp(1 - c * 4); if (cs !== shown) { shown = cs; for (const e of ['.card', '.turn']) { $(e).style.opacity = cs; $(e).style.visibility = cs ? '' : 'hidden'; } } const wd = $('#all .words').style; wd.opacity = clamp((a - .86) * 8) * clamp(1 - b * 7); wd.visibility = wd.opacity > 0 ? '' : 'hidden';
     // camera
     const A = C.hero, B = C.table, P = C.pick, Q = C.mine, pan = tall ? clamp((y - vh) / (secs.pick[0] - vh * 1.95)) * PAN : 0, p = A.p.clone().lerp(V3(B.p.x, B.p.y, B.p.z + pan), a).lerp(P.p, b).lerp(Q.p, c), q = A.q.clone().slerp(B.q, a).slerp(P.q, b).slerp(Q.q, c); cam.fov = lerp(lerp(lerp(A.fov, B.fov, a), P.fov, b), Q.fov, c); cam.updateProjectionMatrix();

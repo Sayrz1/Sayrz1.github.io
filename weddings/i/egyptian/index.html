@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوسف و مريم · Youssef &amp; Mariam · 10.06.2027</title>
+<meta name="claude:search" content="An animated Egyptian wedding invitation painted in watercolour: tap a lotus bud on a red Khayamiya tentmakers' cloth, its petals open and a glowing orb rises to become the moon over a felucca on the Nile carrying the bride and groom, under Cairo Tower and the lights of Qasr el-Nil bridge, with Arabic calligraphy, an Egyptian-voiced narration and oud music. The page then turns to a journal page with a felucca ticket, a countdown, the evening programme, a painted map of the Nile at Zamalek and rubber-stamp buttons to reply on WhatsApp or add the date to a calendar.">
+<meta name="description" content="دعوة فرح يوسف و مريم · الخميس ١٠ يونيو ٢٠٢٧ · دهبية الياسمين، الزمالك، القاهرة">
+<meta name="theme-color" content="#1d2a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23b8402a%22/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Corinthia; src: url(fonts/Corinthia.ttf); font-display: swap; }
+@font-face { font-family: BodoniI; src: url(fonts/BodoniModa-Italic.ttf); font-display: swap; }
+@font-face { font-family: Ruqaa; src: url(fonts/ArefRuqaa.ttf); font-display: swap; }
+@font-face { font-family: Ruqaa; src: url(fonts/ArefRuqaa-Bold.ttf); font-weight: 700; font-display: swap; }
+:root { --paper: #efe6d6; --ink: #2b2520; --ink2: #5a4a3e; --red: #b8402a; --gold: #c99a3e; --teal: #2f6f7e;
+  --pw: min(100vw, calc(100svh * 9 / 16)); --ph: calc(var(--pw) * 16 / 9); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: Ruqaa, serif; color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 50% 0%, #efe4d1 0%, #e0d2bb 60%, #cdbb9f 100%); min-height: 100svh; }
+
+/* ---------- the book: page 1 (the painting) turns over like an Arabic book to reveal page 2 (the details) */
+.book { position: relative; width: var(--pw); height: min(100svh, var(--ph)); perspective: 2600px; }
+.page { position: absolute; inset: 0; container-type: size; }
+.p1 { z-index: 2; transform-origin: 100% 50%; transition: transform 1.5s cubic-bezier(.62,.02,.24,1); backface-visibility: hidden;
+  box-shadow: 0 30px 80px -30px rgba(60,40,20,.5); }
+.p1::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.5s;
+  background: linear-gradient(90deg, rgba(40,25,10,0) 0%, rgba(40,25,10,.35) 100%); }
+body.turned .p1 { transform: rotateY(172deg); pointer-events: none; }
+body.turned .p1::after { opacity: 1; }
+#c { width: 100%; height: 100%; display: block; }
+#open { position: absolute; inset: 0; background: none; border: 0; cursor: pointer; }
+#open:focus-visible { outline: 3px solid var(--gold); outline-offset: -8px; }
+
+.p2 { z-index: 1; overflow: hidden;
+  background: url(paper.jpg) center / cover, var(--paper); box-shadow: 0 30px 80px -30px rgba(60,40,20,.5), inset -18px 0 30px -20px rgba(60,40,20,.35); }
+.p2s { position: absolute; inset: 0; z-index: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.p2s::-webkit-scrollbar { display: none; }
+.p2 .in { position: relative; padding: 40cqw 8cqw 58cqw; font-size: 5cqw; }
+/* the gold border stays put; the flowers sit in the page's top and bottom corners and scroll with it */
+.fr { position: absolute; pointer-events: none; z-index: 0; height: auto; }
+.fr.border { inset: 0; width: 100%; height: 100%; z-index: 2; }
+.fr.tl { left: 0; top: 0; width: 50cqw; transform-origin: 0 0; animation: sway 9s ease-in-out infinite alternate; }
+.fr.br { right: 0; bottom: 0; width: 50cqw; transform-origin: 100% 100%; animation: sway 11s ease-in-out -4s infinite alternate-reverse; }
+.fr.rings { right: 7cqw; top: 8cqw; width: 30cqw; animation: float 6s ease-in-out infinite alternate; }
+.fr.couple { left: 7cqw; bottom: 4cqw; width: 36cqw; filter: drop-shadow(0 0 .4cqw rgba(255,240,200,.8)); }
+@keyframes sway { from { rotate: -1.2deg; } to { rotate: 1.4deg; } }
+@keyframes float { from { translate: 0 -1cqw; } to { translate: 0 1cqw; } }
+/* a soft paper veil behind the text so leaves never fight the words */
+.in > :not(.fr) { position: relative; z-index: 1; }
+.in h2, .in .sub, .in .ttl, .in .note, .in .foot { text-shadow: 0 0 2cqw #f3ebdc, 0 0 1cqw #f3ebdc; }
+.ttl { display: block; margin: 0 auto; width: 62cqw; }
+.sub { display: block; text-align: center; font: italic 4.2cqw BodoniI, serif; color: var(--ink2); margin: .6cqw 0 6cqw; direction: ltr; }
+h2 { margin: 10cqw 0 3.4cqw; text-align: center; } h2 img { height: 14cqw; max-width: 80%; object-fit: contain; }
+h2 small { display: block; font: italic 3.9cqw BodoniI, serif; color: var(--ink2); font-weight: 400; direction: ltr; }
+
+/* ---------- the planner's folio: crest, numbered sections, the letterpress card in its vellum sleeve */
+.ink { display: block; background: var(--col, var(--ink)); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.crest { position: relative; width: 64cqw; aspect-ratio: 1; margin: -10cqw auto 4cqw; filter: drop-shadow(0 1.4cqw 1.6cqw rgba(90,60,20,.28)); }
+.crest svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.crest .inscr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crest .mono { position: absolute; left: 50%; top: 50%; width: 54%; translate: -50% -52%; filter: drop-shadow(0 .4cqw .5cqw rgba(60,30,10,.25)); }
+.sec { text-align: center; margin: 17cqw 0 5.4cqw; }
+.sec .no { display: flex; align-items: center; justify-content: center; gap: 3.4cqw; }
+.sec .no::before, .sec .no::after { content: ""; flex: 1; min-width: 8cqw; max-width: 20cqw; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.sec .no::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+.sec .ink { height: 11cqw; width: auto; flex: 0 1 auto; aspect-ratio: var(--ar, 2.2); margin: 0; }
+.sec small { display: block; margin-top: 1.6cqw; font: italic 4cqw BodoniI, serif; color: var(--ink2); direction: ltr; }
+
+.suite { position: relative; margin: 0 1cqw; padding-bottom: 6cqw; }
+.inv { position: relative; padding: 11cqw 8cqw 10cqw; text-align: center; color: var(--ink); isolation: isolate; }
+.inv::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(paper.jpg) center / 300% auto, #fbf8f1; background-blend-mode: multiply; filter: url(#deckle) drop-shadow(0 2.4cqw 3cqw rgba(60,40,20,.3)); }
+.inv::after { content: ""; position: absolute; inset: 4cqw; z-index: -1; border: 1px solid var(--gold); outline: 1px solid rgba(201,154,62,.55); outline-offset: -1.6cqw; }
+.inv .ink { margin: 0 auto; }
+.inv .bism { --m: url(type/bism.png); width: 52cqw; height: 7.4cqw; --col: var(--ink2); }
+.inv .lead { --m: url(type/invite.png); width: 100%; height: 8.6cqw; margin-top: 6cqw; }
+.inv .nm { --m: url(type/namesBig.png); width: 100%; height: 25cqw; margin-top: 5cqw; --col: #3d2a1c; }
+.inv .orn { display: block; width: 38cqw; height: 6cqw; margin: 1cqw auto 4cqw; }
+.inv p { margin: 0; font-size: 5.4cqw; line-height: 1.85; text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(90,60,30,.18); }
+.inv p b { color: var(--red); font-size: 6.6cqw; }
+.inv .en { margin-top: 4cqw; font: italic 3.8cqw/1.5 BodoniI, serif; color: var(--ink2); direction: ltr; }
+.sleeve { position: absolute; inset: -2cqw -2cqw 0; z-index: 2; pointer-events: none; border-radius: .6cqw;
+  background: linear-gradient(170deg, rgba(252,249,243,.78), rgba(244,238,228,.62)); backdrop-filter: blur(1.6px) saturate(.9); -webkit-backdrop-filter: blur(1.6px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 1cqw 3cqw -1cqw rgba(60,40,20,.25); transition: translate 1.5s cubic-bezier(.65,0,.2,1) .7s, opacity 1s ease 1.6s; }
+.sleeve .band { position: absolute; left: 0; right: 0; top: 46%; height: 9cqw; opacity: .92;
+  background: linear-gradient(#f4e7cc 0 .7cqw, transparent .7cqw calc(100% - .7cqw), #f4e7cc calc(100% - .7cqw)), repeating-linear-gradient(90deg, var(--red) 0 2.4cqw, #f4e7cc 2.4cqw 2.8cqw, #26477a 2.8cqw 4cqw, #f4e7cc 4cqw 4.4cqw, #e0a530 4.4cqw 5.2cqw, #f4e7cc 5.2cqw 5.6cqw); }
+.seal { position: absolute; left: 50%; top: calc(46% + 4.5cqw); width: 24cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 38% 32%, #d4583e 0, #a8321f 46%, #6e1a0e 100%); box-shadow: 0 1.2cqw 2.4cqw rgba(60,15,5,.45), inset 0 -1cqw 2cqw rgba(60,10,0,.4), inset .8cqw .8cqw 1.4cqw rgba(255,190,160,.35);
+  transition: translate 1.5s cubic-bezier(.65,0,.2,1) .7s, rotate 1.5s cubic-bezier(.65,0,.2,1) .7s; }
+.seal::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: .5cqw solid rgba(70,10,0,.35); box-shadow: 0 0 0 .4cqw rgba(255,180,150,.18); }
+.seal img { position: absolute; left: 50%; top: 50%; width: 82%; translate: -50% -50%; }
+.suite.shown .sleeve { translate: 0 78%; opacity: 0; }
+.suite.shown .seal { translate: -50% 268%; rotate: -14deg; }
+
+/* dress & palette */
+.dress { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
+.dc { background: #fbf7ee; border-radius: 1.4cqw; padding: 6cqw 3cqw 5cqw; text-align: center; box-shadow: 0 2cqw 4cqw -2.6cqw rgba(60,40,20,.45); border-top: 1.2cqw solid var(--c); }
+.dc svg { width: 22cqw; height: 26cqw; display: block; margin: 0 auto 2cqw; }
+.dc b { display: block; font-size: 6cqw; } .dc span { display: block; font-size: 4.6cqw; color: var(--ink2); line-height: 1.5; }
+.dc i { display: block; font: italic 3.5cqw BodoniI, serif; color: var(--ink2); direction: ltr; margin-top: 1.4cqw; }
+.palette { list-style: none; margin: 8cqw 0 0; padding: 0; display: flex; justify-content: center; gap: 2.8cqw; }
+.palette li { display: grid; justify-items: center; gap: 1.6cqw; font: italic 3.2cqw BodoniI, serif; color: var(--ink2); direction: ltr; }
+.palette li::before { content: ""; width: 14cqw; aspect-ratio: 1; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff) 0, var(--c) 55%, color-mix(in srgb, var(--c) 80%, #000) 100%);
+  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; box-shadow: 0 1.4cqw 2cqw -1cqw rgba(40,25,15,.45), inset 0 0 0 .3cqw rgba(255,255,255,.25); }
+.palette li:nth-child(2n)::before { border-radius: 58% 42% 46% 54% / 44% 56% 48% 52%; rotate: 20deg; }
+
+/* reveal on scroll: rise, overshoot, settle */
+.rv { opacity: 0; translate: 0 9cqw; scale: .96; transition: opacity .8s ease, translate 1s cubic-bezier(.2,1.3,.35,1), scale 1s cubic-bezier(.2,1.3,.35,1); transition-delay: var(--d, 0s); }
+.rv.shown { opacity: 1; translate: 0 0; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; scale: none; } .sleeve { display: none; } .seal { display: none; } }
+
+/* boarding pass */
+.pass { position: relative; display: grid; grid-template-columns: 1fr 22cqw; background: #fbf7ee; border-radius: 2.4cqw; transform: rotate(-1.2deg);
+  box-shadow: 0 2.2cqw 4cqw -1cqw rgba(60,40,20,.35); }
+.pass::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2.2cqw; border-radius: 2.4cqw 2.4cqw 0 0;
+  background: repeating-linear-gradient(45deg, var(--red) 0 1.4cqw, #f4e7cc 1.4cqw 1.7cqw, #26477a 1.7cqw 2.4cqw, #f4e7cc 2.4cqw 2.7cqw, #e0a530 2.7cqw 3.1cqw, #f4e7cc 3.1cqw 3.4cqw); }
+.pass .main { padding: 5.4cqw 4.4cqw 4cqw; }
+.pass .stub::before, .pass .stub::after { content: ""; position: absolute; right: -2.9cqw; width: 5.2cqw; height: 5.2cqw; border-radius: 50%; background: #ece3d2; box-shadow: inset 0 .3cqw .6cqw rgba(60,40,20,.25); }
+.pass .stub::before { top: -2.6cqw; } .pass .stub::after { bottom: -2.6cqw; }
+.pass .stub { position: relative; border-right: .5cqw dashed rgba(43,37,32,.25); padding: 6cqw 2cqw 3cqw; text-align: center; background: #f4ecdc; display: grid; align-content: space-between; border-radius: 2.4cqw 0 0 2.4cqw; }
+.pass .head { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
+.pass .head img { height: 9.6cqw; }
+.pass .head span { font: italic 3.2cqw BodoniI, serif; color: var(--ink2); letter-spacing: .1em; direction: ltr; }
+.route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1cqw; margin: 3.4cqw 0 2.6cqw; }
+.route b { font-size: 8.4cqw; line-height: 1.1; display: block; } .route small { display: block; font: italic 3.1cqw BodoniI, serif; color: var(--ink2); letter-spacing: .12em; }
+.route svg { width: 100%; height: 12cqw; overflow: visible; }
+.route .boat { offset-path: path('M10 30 Q60 -4 110 30'); offset-rotate: auto; animation: sail 6s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes sail { from { offset-distance: 94%; } to { offset-distance: 6%; } }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw 3cqw; }
+.fields div { border-top: .25cqw solid rgba(43,37,32,.12); padding-top: 1.4cqw; }
+.fields i { display: block; font: italic 3.1cqw BodoniI, serif; color: var(--ink2); letter-spacing: .06em; white-space: nowrap; }
+.fields b { font-size: 5cqw; }
+.stub .day { font: 700 12cqw/1 Ruqaa, serif; color: var(--red); } .stub .mon { font-size: 4.4cqw; }
+.stub .bars { height: 22cqw; margin: 2cqw auto 0; width: 9cqw; opacity: .85;
+  background: repeating-linear-gradient(0deg, #231815 0 .5cqw, transparent .5cqw .9cqw, #231815 .9cqw 1.1cqw, transparent 1.1cqw 1.8cqw, #a8321f 1.8cqw 2.2cqw, transparent 2.2cqw 2.6cqw); }
+.tape { position: absolute; width: 26cqw; pointer-events: none; z-index: 2; }
+
+/* countdown: four small Nile moons */
+.pearls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; text-align: center; }
+.pearl { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 32% 28%, #fffdf6 0 8%, #fbf1dc 24%, #f3dfb6 54%, #e2c48c 80%, #c9a066 100%);
+  box-shadow: 0 2cqw 3.4cqw -1.4cqw rgba(29,42,82,.55), 0 0 3cqw -.6cqw rgba(255,207,138,.55), inset -1.2cqw -1.6cqw 2.4cqw rgba(47,111,126,.28), inset 1cqw 1cqw 2cqw rgba(255,255,255,.7); }
+.pearl::after { content: ""; position: absolute; inset: -20%; background: conic-gradient(from 0deg, transparent 0 30%, rgba(255,236,200,.45) 38%, transparent 46%, rgba(231,163,179,.3) 62%, transparent 70%);
+  animation: nacre 9s linear infinite; mix-blend-mode: soft-light; }
+@keyframes nacre { to { transform: rotate(1turn); } }
+.pearl b { position: relative; z-index: 1; font: 700 8cqw/1 Ruqaa, serif; color: #1d2a52; font-variant-numeric: tabular-nums; }
+.pearls span { display: block; margin-top: 1.6cqw; font-size: 4.4cqw; color: var(--ink2); }
+
+/* programme */
+.prog { list-style: none; margin: 0; padding: 0 1cqw; position: relative; }
+.prog::before { content: ""; position: absolute; top: 8cqw; bottom: 8cqw; right: calc(1cqw + 7.5cqw); border-right: .4cqw dashed rgba(43,37,32,.22); }
+.prog li { display: grid; grid-template-columns: 15cqw 1fr auto; align-items: center; gap: 3.4cqw; padding: 2.6cqw 0; }
+.prog svg { width: 15cqw; height: 15cqw; background: #f7efe1; border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 0 1.2cqw #f1e7d6; }
+.prog b { font-size: 6.2cqw; display: block; } .prog i { font: italic 3.7cqw BodoniI, serif; color: var(--ink2); display: block; direction: ltr; text-align: right; }
+.prog time { color: var(--red); font-weight: 700; font-size: 5.8cqw; white-space: nowrap; }
+
+/* map */
+.map { display: block; position: relative; border-radius: 1.6cqw; overflow: hidden; transform: rotate(1deg); box-shadow: 0 2cqw 5cqw -3cqw rgba(60,40,20,.5); background: #f6efe1; }
+.map svg { display: block; width: 100%; height: auto; }
+.map:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pin { animation: drop 2.6s cubic-bezier(.3,1.6,.5,1) infinite; }
+@keyframes drop { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-5px); } }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 2.6s ease-out infinite; }
+@keyframes ring { from { transform: scale(.4); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+
+/* rubber stamps */
+.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; margin-top: 8cqw; }
+.stamp { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--c); text-decoration: none; display: grid; justify-items: center; gap: 1.4cqw; font: 700 4.6cqw Ruqaa, serif; }
+.stamp svg { width: 25cqw; height: 25cqw; transform: rotate(var(--r)); filter: url(#rough); transition: transform .18s cubic-bezier(.3,1.8,.5,1); }
+.stamp:hover svg { transform: rotate(var(--r)) scale(1.05); }
+.stamp.hit svg { animation: thump .55s cubic-bezier(.3,1.6,.4,1); }
+@keyframes thump { 0% { transform: rotate(var(--r)) scale(1.18) translateY(-8%); } 35% { transform: rotate(var(--r)) scale(.9); } 100% { transform: rotate(var(--r)) scale(1); } }
+.stamp:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+/* rsvp card */
+.rsvp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2,.8,.2,1); }
+.rsvp.open { grid-template-rows: 1fr; }
+.rsvp > div { overflow: hidden; }
+form { margin: 5cqw .6cqw 1cqw; padding: 5cqw; background: #fbf7ee; border-radius: 1.6cqw; display: grid; gap: 3.4cqw; box-shadow: 0 2cqw 5cqw -3cqw rgba(60,40,20,.45); }
+label { display: grid; gap: 1.4cqw; font-size: 4.6cqw; color: var(--ink2); }
+input, select { font: 5.2cqw Ruqaa, serif; padding: 2.4cqw 1cqw; border: 0; border-bottom: .4cqw solid rgba(43,37,32,.35); background: transparent; color: var(--ink); min-height: 11cqw; border-radius: 0; }
+input:focus-visible, select:focus-visible { outline: none; border-bottom-color: var(--red); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+.seg label { position: relative; display: flex; justify-content: center; align-items: center; min-height: 11cqw; border: .3cqw solid rgba(43,37,32,.3); border-radius: 1cqw; cursor: pointer; color: var(--ink); font-size: 4.8cqw; }
+.seg input { position: absolute; opacity: 0; }
+.seg label:has(input:checked) { border-color: var(--red); background: #fbeee6; color: var(--red); font-weight: 700; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--gold); }
+.send { min-height: 12cqw; border: 0; border-radius: 1cqw; background: var(--red); color: #fff7ea; font: 700 5.2cqw Ruqaa, serif; cursor: pointer; display: flex; gap: 2cqw; justify-content: center; align-items: center; }
+.send svg { width: 5cqw; height: 5cqw; }
+.note { font: italic 4cqw BodoniI, serif; color: var(--ink2); text-align: center; margin: 6cqw 0 0; direction: ltr; }
+.foot { display: block; width: 66cqw; margin: 10cqw auto 3cqw; }
+.links { display: flex; justify-content: center; gap: 6cqw; }
+.links a, .links button { font: 4.6cqw Ruqaa, serif; color: var(--ink2); background: none; border: 0; cursor: pointer; display: flex; gap: 1.4cqw; align-items: center; min-height: 44px;
+  text-decoration: underline; text-underline-offset: 1cqw; text-decoration-color: rgba(90,74,62,.35); }
+.links svg { width: 4.4cqw; height: 4.4cqw; }
+
+/* page switch + music */
+.tabs { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; z-index: 6; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: rgba(247,240,227,.9); backdrop-filter: blur(8px); box-shadow: 0 8px 24px -10px rgba(60,40,20,.5); opacity: 0; pointer-events: none; transition: opacity .6s; }
+.tabs.on { opacity: 1; pointer-events: auto; }
+.tabs button { border: 0; background: none; border-radius: 999px; padding: 6px 18px; min-height: 44px; cursor: pointer; display: grid; place-items: center; }
+.tabs img { height: 24px; opacity: .6; }
+.tabs button[aria-current="true"] { background: #2b2520; } .tabs button[aria-current="true"] img { filter: invert(1); opacity: 1; }
+.tabs button:focus-visible, .fab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.fab { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 6; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid rgba(43,37,32,.25); background: rgba(246,239,226,.85); backdrop-filter: blur(6px); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.fab.on { opacity: 1; pointer-events: auto; }
+.fab svg { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deckle"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></svg>
+
+<div class="book" id="book">
+  <section class="page p1" id="p1" aria-label="Invitation">
+    <canvas id="c" width="1080" height="1920" role="img" aria-label="دعوة فرح يوسف و مريم: لوحة بالألوان المائية لفلوكة على النيل تحت قمر القاهرة وبرج القاهرة، الخميس ١٠ يونيو ٢٠٢٧، دهبية الياسمين، الزمالك، القاهرة"></canvas>
+    <button id="open" aria-label="افتح الدعوة · Open the invitation"></button>
+  </section>
+
+  <section class="page p2" id="p2" aria-label="تفاصيل الليلة · The evening's details" inert>
+    <canvas class="fr border" data-frame="border" aria-hidden="true"></canvas>
+    <div class="p2s" id="p2s">
+    <div class="in">
+      <canvas class="fr tl" data-frame="tl" aria-hidden="true"></canvas>
+      <canvas class="fr rings" data-frame="rings" aria-hidden="true"></canvas>
+      <canvas class="fr br" data-frame="br" aria-hidden="true"></canvas>
+      <canvas class="fr couple" data-frame="couple" aria-hidden="true"></canvas>
+      <div class="crest rv" aria-hidden="true">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="cg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".28" stop-color="#c99a3e"/><stop offset=".48" stop-color="#fff1c2"/><stop offset=".62" stop-color="#e8c475"/><stop offset=".82" stop-color="#a87a28"/><stop offset="1" stop-color="#6e4a14"/></linearGradient><radialGradient id="cg-pearl" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fbf4f2"/><stop offset=".8" stop-color="#e2d6ea"/><stop offset="1" stop-color="#c9b8dc"/></radialGradient><radialGradient id="cg-lapis" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7f9fd6"/><stop offset=".45" stop-color="#26477a"/><stop offset="1" stop-color="#0f1f3d"/></radialGradient><radialGradient id="cg-faience" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a9e3e6"/><stop offset=".45" stop-color="#2f8f9d"/><stop offset="1" stop-color="#14505a"/></radialGradient><radialGradient id="cg-wash" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fbf4ea" stop-opacity=".95"/><stop offset="1" stop-color="#f3e6cc" stop-opacity=".6"/></radialGradient></defs><circle cx="100" cy="100" r="91" fill="url(#cg-wash)"/><circle cx="100" cy="100" r="91" fill="none" stroke="url(#cg-gold)" stroke-width="2.6"/><circle cx="100" cy="100" r="87.6" fill="none" stroke="url(#cg-gold)" stroke-width="0.7"/><circle cx="100" cy="100" r="72.6" fill="none" stroke="url(#cg-gold)" stroke-width="2"/><circle cx="100" cy="100" r="69.8" fill="none" stroke="url(#cg-gold)" stroke-width="0.6"/><path d="M187.60 100.00 Q183.60 108.23 185.92 117.09 M185.92 117.09 Q180.38 124.38 180.93 133.52 M180.93 133.52 Q174.08 139.60 172.84 148.67 M172.84 148.67 Q164.93 153.29 161.94 161.94 M161.94 161.94 Q153.29 164.93 148.67 172.84 M148.67 172.84 Q139.60 174.08 133.52 180.93 M133.52 180.93 Q124.38 180.38 117.09 185.92 M117.09 185.92 Q108.23 183.60 100.00 187.60 M100.00 187.60 Q91.77 183.60 82.91 185.92 M82.91 185.92 Q75.62 180.38 66.48 180.93 M66.48 180.93 Q60.40 174.08 51.33 172.84 M51.33 172.84 Q46.71 164.93 38.06 161.94 M38.06 161.94 Q35.07 153.29 27.16 148.67 M27.16 148.67 Q25.92 139.60 19.07 133.52 M19.07 133.52 Q19.62 124.38 14.08 117.09 M14.08 117.09 Q16.40 108.23 12.40 100.00 M12.40 100.00 Q16.40 91.77 14.08 82.91 M14.08 82.91 Q19.62 75.62 19.07 66.48 M19.07 66.48 Q25.92 60.40 27.16 51.33 M27.16 51.33 Q35.07 46.71 38.06 38.06 M38.06 38.06 Q46.71 35.07 51.33 27.16 M51.33 27.16 Q60.40 25.92 66.48 19.07 M66.48 19.07 Q75.62 19.62 82.91 14.08 M82.91 14.08 Q91.77 16.40 100.00 12.40 M100.00 12.40 Q108.23 16.40 117.09 14.08 M117.09 14.08 Q124.38 19.62 133.52 19.07 M133.52 19.07 Q139.60 25.92 148.67 27.16 M148.67 27.16 Q153.29 35.07 161.94 38.06 M161.94 38.06 Q164.93 46.71 172.84 51.33 M172.84 51.33 Q174.08 60.40 180.93 66.48 M180.93 66.48 Q180.38 75.62 185.92 82.91 M185.92 82.91 Q183.60 91.77 187.60 100.00 " fill="none" stroke="#c99a3e" stroke-width=".55" opacity=".8"/><g transform="translate(20.5 100)"><path d="M0 -5 L3 0 L0 5 L-3 0 Z" fill="url(#cg-gold)"/></g><g transform="translate(179.5 100)"><path d="M0 -5 L3 0 L0 5 L-3 0 Z" fill="url(#cg-gold)"/></g><g fill="none" stroke-linejoin="round"><path d="M166.00 100.00 L100.00 166.00 L34.00 100.00 L100.00 34.00 Z" stroke="#f8f0e2" stroke-width="4.2"/><path d="M166.00 100.00 L100.00 166.00 L34.00 100.00 L100.00 34.00 Z" stroke="url(#cg-gold)" stroke-width="1.6"/><path d="M160.98 125.26 L74.74 160.98 L39.02 74.74 L125.26 39.02 Z" stroke="#f8f0e2" stroke-width="4.2"/><path d="M160.98 125.26 L74.74 160.98 L39.02 74.74 L125.26 39.02 Z" stroke="url(#cg-gold)" stroke-width="1.6"/><path d="M146.67 146.67 L53.33 146.67 L53.33 53.33 L146.67 53.33 Z" stroke="#f8f0e2" stroke-width="4.2"/><path d="M146.67 146.67 L53.33 146.67 L53.33 53.33 L146.67 53.33 Z" stroke="url(#cg-gold)" stroke-width="1.6"/><path d="M125.26 160.98 L39.02 125.26 L74.74 39.02 L160.98 74.74 Z" stroke="#f8f0e2" stroke-width="4.2"/><path d="M125.26 160.98 L39.02 125.26 L74.74 39.02 L160.98 74.74 Z" stroke="url(#cg-gold)" stroke-width="1.6"/></g><path d="M151.00 110.14 Q157.73 105.58 162.77 112.49 Q155.47 116.94 151.00 110.14 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="158.85" cy="111.71" r=".9" fill="#b8402a"/><path d="M143.24 128.89 Q151.20 127.25 153.21 135.56 Q144.77 136.88 143.24 128.89 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="149.89" cy="133.33" r=".9" fill="#b8402a"/><path d="M128.89 143.24 Q136.88 144.77 135.56 153.21 Q127.25 151.20 128.89 143.24 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="133.33" cy="149.89" r=".9" fill="#b8402a"/><path d="M110.14 151.00 Q116.94 155.47 112.49 162.77 Q105.58 157.73 110.14 151.00 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="111.71" cy="158.85" r=".9" fill="#b8402a"/><path d="M89.86 151.00 Q94.42 157.73 87.51 162.77 Q83.06 155.47 89.86 151.00 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="88.29" cy="158.85" r=".9" fill="#b8402a"/><path d="M71.11 143.24 Q72.75 151.20 64.44 153.21 Q63.12 144.77 71.11 143.24 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="66.67" cy="149.89" r=".9" fill="#b8402a"/><path d="M56.76 128.89 Q55.23 136.88 46.79 135.56 Q48.80 127.25 56.76 128.89 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="50.11" cy="133.33" r=".9" fill="#b8402a"/><path d="M49.00 110.14 Q44.53 116.94 37.23 112.49 Q42.27 105.58 49.00 110.14 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="41.15" cy="111.71" r=".9" fill="#b8402a"/><path d="M49.00 89.86 Q42.27 94.42 37.23 87.51 Q44.53 83.06 49.00 89.86 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="41.15" cy="88.29" r=".9" fill="#b8402a"/><path d="M56.76 71.11 Q48.80 72.75 46.79 64.44 Q55.23 63.12 56.76 71.11 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="50.11" cy="66.67" r=".9" fill="#b8402a"/><path d="M71.11 56.76 Q63.12 55.23 64.44 46.79 Q72.75 48.80 71.11 56.76 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="66.67" cy="50.11" r=".9" fill="#b8402a"/><path d="M89.86 49.00 Q83.06 44.53 87.51 37.23 Q94.42 42.27 89.86 49.00 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="88.29" cy="41.15" r=".9" fill="#b8402a"/><path d="M110.14 49.00 Q105.58 42.27 112.49 37.23 Q116.94 44.53 110.14 49.00 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="111.71" cy="41.15" r=".9" fill="#b8402a"/><path d="M128.89 56.76 Q127.25 48.80 135.56 46.79 Q136.88 55.23 128.89 56.76 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="133.33" cy="50.11" r=".9" fill="#b8402a"/><path d="M143.24 71.11 Q144.77 63.12 153.21 64.44 Q151.20 72.75 143.24 71.11 Z" fill="#f6ead2" stroke="#c99a3e" stroke-width=".6"/><circle cx="149.89" cy="66.67" r=".9" fill="#b8402a"/><path d="M151.00 89.86 Q155.47 83.06 162.77 87.51 Q157.73 94.42 151.00 89.86 Z" fill="#efe3f2" stroke="#c99a3e" stroke-width=".6"/><circle cx="158.85" cy="88.29" r=".9" fill="#b8402a"/><circle cx="166.00" cy="100.00" r="4.2" fill="url(#cg-gold)"/><circle cx="166.00" cy="100.00" r="2.8" fill="url(#cg-lapis)"/><circle cx="165.10" cy="99.00" r=".7" fill="#fff" opacity=".8"/><circle cx="146.67" cy="146.67" r="4.2" fill="url(#cg-gold)"/><circle cx="146.67" cy="146.67" r="2.8" fill="url(#cg-faience)"/><circle cx="145.77" cy="145.67" r=".7" fill="#fff" opacity=".8"/><circle cx="100.00" cy="166.00" r="4.2" fill="url(#cg-gold)"/><circle cx="100.00" cy="166.00" r="2.8" fill="url(#cg-lapis)"/><circle cx="99.10" cy="165.00" r=".7" fill="#fff" opacity=".8"/><circle cx="53.33" cy="146.67" r="4.2" fill="url(#cg-gold)"/><circle cx="53.33" cy="146.67" r="2.8" fill="url(#cg-faience)"/><circle cx="52.43" cy="145.67" r=".7" fill="#fff" opacity=".8"/><circle cx="34.00" cy="100.00" r="4.2" fill="url(#cg-gold)"/><circle cx="34.00" cy="100.00" r="2.8" fill="url(#cg-lapis)"/><circle cx="33.10" cy="99.00" r=".7" fill="#fff" opacity=".8"/><circle cx="53.33" cy="53.33" r="4.2" fill="url(#cg-gold)"/><circle cx="53.33" cy="53.33" r="2.8" fill="url(#cg-faience)"/><circle cx="52.43" cy="52.33" r=".7" fill="#fff" opacity=".8"/><circle cx="100.00" cy="34.00" r="4.2" fill="url(#cg-gold)"/><circle cx="100.00" cy="34.00" r="2.8" fill="url(#cg-lapis)"/><circle cx="99.10" cy="33.00" r=".7" fill="#fff" opacity=".8"/><circle cx="146.67" cy="53.33" r="4.2" fill="url(#cg-gold)"/><circle cx="146.67" cy="53.33" r="2.8" fill="url(#cg-faience)"/><circle cx="145.77" cy="52.33" r=".7" fill="#fff" opacity=".8"/><circle cx="160.98" cy="125.26" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="125.26" cy="160.98" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="74.74" cy="160.98" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="39.02" cy="125.26" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="39.02" cy="74.74" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="74.74" cy="39.02" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="125.26" cy="39.02" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="160.98" cy="74.74" r="2.4" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".3"/><circle cx="152.60" cy="100.00" r=".85" fill="#c99a3e"/><circle cx="152.22" cy="106.34" r=".85" fill="#c99a3e"/><circle cx="151.07" cy="112.59" r=".85" fill="#c99a3e"/><circle cx="149.18" cy="118.65" r=".85" fill="#c99a3e"/><circle cx="146.57" cy="124.44" r=".85" fill="#c99a3e"/><circle cx="143.29" cy="129.88" r=".85" fill="#c99a3e"/><circle cx="139.37" cy="134.88" r=".85" fill="#c99a3e"/><circle cx="134.88" cy="139.37" r=".85" fill="#c99a3e"/><circle cx="129.88" cy="143.29" r=".85" fill="#c99a3e"/><circle cx="124.44" cy="146.57" r=".85" fill="#c99a3e"/><circle cx="118.65" cy="149.18" r=".85" fill="#c99a3e"/><circle cx="112.59" cy="151.07" r=".85" fill="#c99a3e"/><circle cx="106.34" cy="152.22" r=".85" fill="#c99a3e"/><circle cx="100.00" cy="152.60" r=".85" fill="#c99a3e"/><circle cx="93.66" cy="152.22" r=".85" fill="#c99a3e"/><circle cx="87.41" cy="151.07" r=".85" fill="#c99a3e"/><circle cx="81.35" cy="149.18" r=".85" fill="#c99a3e"/><circle cx="75.56" cy="146.57" r=".85" fill="#c99a3e"/><circle cx="70.12" cy="143.29" r=".85" fill="#c99a3e"/><circle cx="65.12" cy="139.37" r=".85" fill="#c99a3e"/><circle cx="60.63" cy="134.88" r=".85" fill="#c99a3e"/><circle cx="56.71" cy="129.88" r=".85" fill="#c99a3e"/><circle cx="53.43" cy="124.44" r=".85" fill="#c99a3e"/><circle cx="50.82" cy="118.65" r=".85" fill="#c99a3e"/><circle cx="48.93" cy="112.59" r=".85" fill="#c99a3e"/><circle cx="47.78" cy="106.34" r=".85" fill="#c99a3e"/><circle cx="47.40" cy="100.00" r=".85" fill="#c99a3e"/><circle cx="47.78" cy="93.66" r=".85" fill="#c99a3e"/><circle cx="48.93" cy="87.41" r=".85" fill="#c99a3e"/><circle cx="50.82" cy="81.35" r=".85" fill="#c99a3e"/><circle cx="53.43" cy="75.56" r=".85" fill="#c99a3e"/><circle cx="56.71" cy="70.12" r=".85" fill="#c99a3e"/><circle cx="60.63" cy="65.12" r=".85" fill="#c99a3e"/><circle cx="65.12" cy="60.63" r=".85" fill="#c99a3e"/><circle cx="70.12" cy="56.71" r=".85" fill="#c99a3e"/><circle cx="75.56" cy="53.43" r=".85" fill="#c99a3e"/><circle cx="81.35" cy="50.82" r=".85" fill="#c99a3e"/><circle cx="87.41" cy="48.93" r=".85" fill="#c99a3e"/><circle cx="93.66" cy="47.78" r=".85" fill="#c99a3e"/><circle cx="100.00" cy="47.40" r=".85" fill="#c99a3e"/><circle cx="106.34" cy="47.78" r=".85" fill="#c99a3e"/><circle cx="112.59" cy="48.93" r=".85" fill="#c99a3e"/><circle cx="118.65" cy="50.82" r=".85" fill="#c99a3e"/><circle cx="124.44" cy="53.43" r=".85" fill="#c99a3e"/><circle cx="129.88" cy="56.71" r=".85" fill="#c99a3e"/><circle cx="134.88" cy="60.63" r=".85" fill="#c99a3e"/><circle cx="139.37" cy="65.12" r=".85" fill="#c99a3e"/><circle cx="143.29" cy="70.12" r=".85" fill="#c99a3e"/><circle cx="146.57" cy="75.56" r=".85" fill="#c99a3e"/><circle cx="149.18" cy="81.35" r=".85" fill="#c99a3e"/><circle cx="151.07" cy="87.41" r=".85" fill="#c99a3e"/><circle cx="152.22" cy="93.66" r=".85" fill="#c99a3e"/><circle cx="100" cy="100" r="50" fill="#fbf6ec" stroke="url(#cg-gold)" stroke-width="1.4"/><circle cx="100" cy="100" r="47.4" fill="none" stroke="#c99a3e" stroke-width=".4"/><circle cx="195.00" cy="100.00" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="194.40" cy="110.64" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="192.62" cy="121.14" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="189.67" cy="131.38" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="185.59" cy="141.22" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="180.44" cy="150.54" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="174.27" cy="159.23" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="167.18" cy="167.18" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="159.23" cy="174.27" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="150.54" cy="180.44" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="141.22" cy="185.59" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="131.38" cy="189.67" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="121.14" cy="192.62" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="110.64" cy="194.40" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="100.00" cy="195.00" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="89.36" cy="194.40" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="78.86" cy="192.62" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="68.62" cy="189.67" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="58.78" cy="185.59" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="49.46" cy="180.44" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="40.77" cy="174.27" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="32.82" cy="167.18" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="25.73" cy="159.23" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="19.56" cy="150.54" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="14.41" cy="141.22" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="10.33" cy="131.38" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="7.38" cy="121.14" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="5.60" cy="110.64" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="5.00" cy="100.00" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="5.60" cy="89.36" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="7.38" cy="78.86" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="10.33" cy="68.62" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="14.41" cy="58.78" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="19.56" cy="49.46" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="25.73" cy="40.77" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="32.82" cy="32.82" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="40.77" cy="25.73" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="49.46" cy="19.56" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="58.78" cy="14.41" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="68.62" cy="10.33" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="78.86" cy="7.38" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="89.36" cy="5.60" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="100.00" cy="5.00" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="110.64" cy="5.60" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="121.14" cy="7.38" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="131.38" cy="10.33" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="141.22" cy="14.41" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="150.54" cy="19.56" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="159.23" cy="25.73" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="167.18" cy="32.82" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="174.27" cy="40.77" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="180.44" cy="49.46" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="185.59" cy="58.78" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="189.67" cy="68.62" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="192.62" cy="78.86" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><circle cx="194.40" cy="89.36" r="2.75" fill="url(#cg-pearl)" stroke="#b9a8c8" stroke-width=".25"/><g transform="translate(195.00 100.00) rotate(90.00)"><path d="M0 -6 L4 0 L0 6 L-4 0 Z" fill="url(#cg-lapis)" stroke="url(#cg-gold)" stroke-width="1.1"/></g><g transform="translate(100.00 195.00) rotate(180.00)"><path d="M0 -6 L4 0 L0 6 L-4 0 Z" fill="url(#cg-faience)" stroke="url(#cg-gold)" stroke-width="1.1"/></g><g transform="translate(5.00 100.00) rotate(270.00)"><path d="M0 -6 L4 0 L0 6 L-4 0 Z" fill="url(#cg-lapis)" stroke="url(#cg-gold)" stroke-width="1.1"/></g><g transform="translate(100.00 5.00) rotate(360.00)"><path d="M0 -6 L4 0 L0 6 L-4 0 Z" fill="url(#cg-faience)" stroke="url(#cg-gold)" stroke-width="1.1"/></g></svg>
+        <img class="inscr" src="type/ringText.png" alt="">
+        <img class="mono" src="type/monoArt.png" alt="">
+      </div>
+      <img class="ttl" src="type/details.png" alt="تفاصيل الليلة">
+      <span class="sub">the evening's details</span>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/invTitle.png); --ar:1.597" role="img" aria-label="الدعوة"></i></span><small>The invitation</small></header>
+      <div class="suite rv">
+        <article class="inv" aria-label="نص الدعوة · The invitation">
+          <i class="ink bism" role="img" aria-label="بسم الله الرحمن الرحيم"></i>
+          <i class="ink lead" role="img" aria-label="يتشرّف آل العروسين بدعوتكم لحضور حفل زفاف"></i>
+          <i class="ink nm" role="img" aria-label="يوسف و مريم"></i>
+          <svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10h44M72 10h44" stroke="#c99a3e" stroke-width=".8"/><path d="M60 3l4 7-4 7-4-7z" fill="none" stroke="#c99a3e"/><circle cx="60" cy="10" r="1.6" fill="#b8402a"/><circle cx="50" cy="10" r="1.2" fill="#c99a3e"/><circle cx="70" cy="10" r="1.2" fill="#c99a3e"/></svg>
+          <p>وذلك بمشيئة الله تعالى<br>مساء يوم الخميس <b>١٠ يونيو ٢٠٢٧</b><br>الساعة السابعة مساءً<br>في دهبية الياسمين · الزمالك</p>
+          <p class="en">on Thursday the tenth of June, two thousand and twenty-seven</p>
+        </article>
+        <div class="sleeve" aria-hidden="true"><span class="band"></span></div>
+        <span class="seal" aria-hidden="true"><img src="type/monoSeal.png" alt=""></span>
+      </div>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/journey.png); --ar:1.628" role="img" aria-label="رحلة العمر"></i></span><small>Your felucca ticket</small></header>
+
+      <div class="rv" style="position:relative">
+        <img class="tape" data-decor="tape" alt="" style="top:-3cqw; right:-5cqw; transform:rotate(28deg)">
+        <article class="pass" aria-label="تذكرة فلوكة رحلة العمر · Felucca ticket">
+          <div class="main">
+            <div class="head"><img src="type/journey.png" alt="رحلة العمر"><span>FELUCCA TICKET</span></div>
+            <div class="route">
+              <div><small>FROM · من</small><b>يوسف</b></div>
+              <svg viewBox="0 0 120 40" aria-hidden="true">
+                <path d="M110 30 Q60 -4 10 30" fill="none" stroke="#5a4a3e" stroke-width="1" stroke-dasharray="3 3"/>
+                <g class="boat"><g transform="scale(1.4)"><path d="M-1.4 1.6 L-2.6 -6" stroke="#5a4a3e" stroke-width=".8"/><path d="M-10 -.6 L9 -17 Q8.2 -7.6 6.6 .4 Z" fill="#fffdf6" stroke="#5a4a3e" stroke-width=".55" stroke-linejoin="round"/><path d="M-10 -.6 L9 -17" stroke="#8a5a33" stroke-width=".9" stroke-linecap="round"/><path d="M-11 -.8 Q-10 4.6 -5.6 5.6 H5.4 Q7.6 4.8 8 1.4 Z" fill="#fbf7ee" stroke="#26477a" stroke-width=".6" stroke-linejoin="round"/><path d="M-9.6 2.6 H7.6" stroke="#26477a" stroke-width="1.3"/><path d="M-8.4 4.2 H6.6" stroke="#e0a530" stroke-width=".5"/></g></g>
+                <path d="M60 37 c-2-2-5-3-5-6 a2.6 2.6 0 0 1 5-1 a2.6 2.6 0 0 1 5 1 c0 3-3 4-5 6z" fill="#b8402a"/>
+              </svg>
+              <div><small>TO · إلى</small><b>مريم</b></div>
+            </div>
+            <div class="fields">
+              <div><i>DATE · التاريخ</i><b>الخميس ١٠ يونيو</b></div>
+              <div><i>BOARDING · الصعود</i><b>٧:٠٠ مساءً</b></div>
+              <div><i>GATE · البوابة</i><b>دهبية الياسمين</b></div>
+              <div><i>CLASS · الدرجة</i><b>درجة الفرح</b></div>
+            </div>
+          </div>
+          <div class="stub"><div><div class="day">١٠</div><div class="mon">يونيو ٢٠٢٧</div></div><div class="bars" aria-hidden="true"></div></div>
+        </article>
+      </div>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/countHead.png); --ar:3.013" role="img" aria-label="فاضل على الفرح"></i></span><small>Until the wedding</small></header>
+      <div class="pearls rv" aria-live="off">
+        <div><div class="pearl"><b id="cd">–</b></div><span>يوم</span></div>
+        <div><div class="pearl"><b id="ch">–</b></div><span>ساعة</span></div>
+        <div><div class="pearl"><b id="cm">–</b></div><span>دقيقة</span></div>
+        <div><div class="pearl"><b id="cs">–</b></div><span>ثانية</span></div>
+      </div>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/program.png); --ar:2.126" role="img" aria-label="برنامج الليلة"></i></span><small>Thursday 10 June 2027</small></header>
+      <ul class="prog">
+        <li class="rv"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="32" r="17" fill="#e2b56a" opacity=".32"/><g fill="none" stroke="#3d3129" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="36" r="8.5"/><circle cx="34" cy="36" r="8.5"/><path d="M34 27.5l2.4-3.4-2.4-2.6-2.4 2.6z" fill="#fbf7ee"/><path d="M41 24l9-11 3 2.4-9 11z M41 24l-1.2 4.4 4.2-2"/></g><path d="M36.4 24.1" stroke="#c99a3e"/><circle cx="34" cy="21.6" r=".9" fill="#c99a3e"/><path d="M44 21l7-8.6" stroke="#c99a3e" stroke-width=".8" stroke-linecap="round"/></svg>
+          <span><b>كتب الكتاب</b><i>Katb el-ketab</i></span><time datetime="2027-06-10T19:00+03:00">٧:٠٠ م</time></li>
+        <li class="rv"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="31" r="17" fill="#c97a5a" opacity=".3"/><g fill="none" stroke="#3d3129" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="30" cy="17" rx="10" ry="3" fill="#f6ead2"/><path d="M20 17c0 9 6 11 6 17 0 4-4 7-4 11h16c0-4-4-7-4-11 0-6 6-8 6-17" fill="#e7c08a" fill-opacity=".55"/><path d="M22 45h16"/></g><path d="M21.6 23.5l2.6 2.6 2.6-2.6 2.6 2.6 2.6-2.6 2.6 2.6 2.6-2.6" fill="none" stroke="#26477a" stroke-width="1.2" stroke-linejoin="round"/><path d="M26.6 34h6.8" stroke="#b8402a" stroke-width="1.2"/><path d="M45 13l4-4M47.4 18.4l5.2-1.2M12.6 13l-3.6-3.6" stroke="#b8402a" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span><b>الزفة</b><i>Zaffa · tabla &amp; mizmar</i></span><time datetime="2027-06-10T20:00+03:00">٨:٠٠ م</time></li>
+        <li class="rv"><svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="38" rx="20" ry="7" fill="#d9a25a" opacity=".35"/><path d="M14 36c0-10 7-16 16-16s16 6 16 16z" fill="#f3e2bd" stroke="#3d3129" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 38h44l-4 5H12z" fill="none" stroke="#3d3129" stroke-width="1.6" stroke-linejoin="round"/><circle cx="30" cy="18" r="2" fill="#3d3129"/><path d="M22 28c2-3 4-4 7-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span><b>العشاء</b><i>Dinner</i></span><time datetime="2027-06-10T21:30+03:00">٩:٣٠ م</time></li>
+        <li class="rv"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="32" r="17" fill="#e7a3b3" opacity=".38"/><g stroke="#3d3129" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M17 47V37h26v10" fill="#fbf3e6"/><path d="M20.5 37v-8.5h19V37" fill="#fbf3e6"/><path d="M24 28.5v-7h12v7" fill="#fbf3e6"/><path d="M13 47h34" fill="none"/></g><path d="M17.8 39.6c2.2 2.4 3.6 2.4 5.4 0s3.6-2.4 5.4 0 3.6 2.4 5.4 0 3.6-2.4 5.4 0 2.6 1.6 3.2 1.2M21.2 31c1.8 2 3 2 4.6 0s3-2 4.6 0 3 2 4.6 0 2.6-1.4 3.8 0" fill="none" stroke="#e7a3b3" stroke-width="1.3" stroke-linecap="round"/><path d="M30 20.6c-1.6-1.4-3.4-2.4-3.4-4a1.7 1.7 0 0 1 3.4-.6 1.7 1.7 0 0 1 3.4.6c0 1.6-1.8 2.6-3.4 4z" fill="#b8402a"/><g fill="#c99a3e"><circle cx="24" cy="43" r=".9"/><circle cx="30" cy="43" r=".9"/><circle cx="36" cy="43" r=".9"/></g></svg>
+          <span><b>التورتة</b><i>Cake</i></span><time datetime="2027-06-10T23:00+03:00">١١:٠٠ م</time></li>
+      </ul>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/dress.png); --ar:2.053" role="img" aria-label="لبس الفرح"></i></span><small>Dress code · formal</small></header>
+      <div class="dress">
+        <div class="dc rv" style="--c:#1d2a52">
+          <svg viewBox="0 0 80 96" aria-hidden="true" fill="none" stroke="#3d3129" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M31 16h18l4 6c8 3 11 8 12 16l4 52H11l4-52c1-8 4-13 12-16z" fill="#262c3f" stroke="#1a1c24"/>
+            <path d="M31 16l9 34 9-34z" fill="#f6f1ea" stroke="#cfc6b6" stroke-width="1"/>
+            <path d="M31 16l5 9 4-4 4 4 5-9" fill="#fbf8f2" stroke="#cfc6b6" stroke-width="1"/>
+            <path d="M38.2 22.6h3.6l1 3.2-1.6 1.6 2.4 19-3.6 5-3.6-5 2.4-19-1.6-1.6z" fill="#b8402a" stroke="#6e1e10" stroke-width=".8"/>
+            <path d="M31 16l-4 6 6 6-5 3 12 19M49 16l4 6-6 6 5 3-12 19" stroke="#5d6680" stroke-width="1.1"/>
+            <path d="M53 40l7-1.6v3.4h-7z" fill="#fbf7ee" stroke="#cfc6b6" stroke-width=".8"/>
+            <g fill="#c99a3e" stroke="none"><circle cx="40" cy="60" r="1.4"/><circle cx="40" cy="70" r="1.4"/></g>
+            <path d="M40 54v36" stroke="#141720" stroke-width=".9"/></svg>
+          <b>الرجال</b><span>بدلة رسمية</span><i>Suit &amp; tie</i></div>
+        <div class="dc rv" style="--c:#e7a3b3; --d:.12s">
+          <svg viewBox="0 0 80 96" aria-hidden="true" fill="none" stroke="#3d3129" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 8c2 6 14 6 16 0M32 8l-4 22h24l-4-22" fill="#e7a3b3"/><path d="M28 30c-6 20-12 40-18 60h60c-6-20-12-40-18-60z" fill="#e7a3b3" fill-opacity=".85"/><path d="M28 30h24" stroke="#d9b25a" stroke-width="2.4"/>
+            <path d="M12 88c10 3 46 3 56 0" stroke="#d9b25a" stroke-dasharray="1 3" stroke-width="2"/><path d="M40 36v50M33 40l-6 44M47 40l6 44" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/></svg>
+          <b>السيدات</b><span>فستان سواريه</span><i>Evening gown</i></div>
+      </div>
+      <ul class="palette rv" aria-label="ألوان الليلة · Colours of the night">
+        <li style="--c:#2f6f7e">Nile</li><li style="--c:#e7a3b3">Lotus</li><li style="--c:#d9b98a">Sand</li><li style="--c:#c99a3e">Gold</li><li style="--c:#b8402a">Khayamiya</li>
+      </ul>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/way.png); --ar:1.851" role="img" aria-label="الطريق لينا"></i></span><small>Al-Yasmine Dahabiya · Zamalek, Cairo</small></header>
+      <a class="map rv" id="mapLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Zamalek%2C%20Cairo" aria-label="افتح الموقع في الخرائط · Open in maps">
+        <svg viewBox="0 0 320 210" aria-hidden="true" direction="ltr">
+          <defs><filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".6"/></filter>
+            <filter id="halo"><feMorphology operator="dilate" radius="1.4" in="SourceAlpha"/><feGaussianBlur stdDeviation="1.2"/><feFlood flood-color="#f6efe1"/><feComposite operator="in" in2="SourceAlpha"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <rect width="320" height="210" fill="#f1e5cc"/>
+          
+          <g stroke="#8a7a68" stroke-width=".6" opacity=".45" fill="none"><path d="M0 40l70 14 20 60-30 70M0 130l80-10M20 210l30-90"/><path d="M262 0l-6 70 30 40 34 6M250 120l70-30M268 210l-14-80 66-20M290 0l-10 60"/></g>
+          <g filter="url(#wash)">
+            <path d="M96 0C108 50 88 120 100 210H258C246 150 268 80 250 0Z" fill="#7fb3b6" opacity=".75"/>
+            <path d="M118 0C126 60 108 130 120 210H150C140 140 156 60 146 0Z" fill="#4e8e99" opacity=".3"/>
+            <path d="M144 22C164 8 194 22 196 62C198 104 190 146 176 172C166 190 150 188 148 168C144 128 136 94 136 62C136 42 134 30 144 22Z" fill="#dfe0b8" opacity=".95"/>
+            <path d="M150 40C168 34 184 48 182 76C180 104 176 128 168 144" fill="none" stroke="#a9b783" stroke-width="7" opacity=".35"/>
+          </g>
+          <path d="M144 22C164 8 194 22 196 62C198 104 190 146 176 172C166 190 150 188 148 168C144 128 136 94 136 62C136 42 134 30 144 22Z" fill="none" stroke="#5a4a3e" stroke-width="1"/>
+          <path d="M96 0C108 50 88 120 100 210M250 0C268 80 246 150 258 210" fill="none" stroke="#5a4a3e" stroke-width="1.1"/>
+          <text transform="translate(226 26) rotate(84)" font-family="BodoniI" font-style="italic" font-size="11" fill="#2f5d66" letter-spacing="1">The Nile · النيل</text>
+          
+          <g transform="translate(116 118)"><path d="M-7 1Q-6 4-3 4.4H5Q6.4 3.6 6.4 1Z" fill="#fbf7ee" stroke="#26477a" stroke-width=".6"/><path d="M-6 2.6H6" stroke="#26477a" stroke-width=".9"/><path d="M-6 .4L6 -11Q5.2 -4.6 4.4 .4Z" fill="#fffdf6" stroke="#5a4a3e" stroke-width=".5"/><path d="M-1 1V-5" stroke="#5a4a3e" stroke-width=".6"/></g>
+          
+          <g stroke="#5a4a3e" fill="none"><path d="M162 184L262 196" stroke-width="3.2" stroke="#efe4cc"/><path d="M162 182.6L262 194.6M162 185.4L262 197.4" stroke-width=".9"/>
+            <path d="M178 187q6 6 12 1.4M196 189q6 6 12 1.4M214 191.2q6 6 12 1.4M232 193.4q6 6 12 1.4" stroke-width=".7"/></g>
+          <g fill="#5a4a3e"><circle cx="164" cy="184" r="1.6"/><circle cx="260" cy="196" r="1.6"/></g>
+          <text x="290" y="182" font-family="BodoniI" font-style="italic" font-size="9" fill="#5a4a3e" text-anchor="middle">Qasr el-Nil</text>
+          
+          <g transform="translate(162 166)"><path d="M-3.2 12L-1.6-24H1.6L3.2 12Z" fill="#9a7a62" stroke="#5a4a3e" stroke-width=".7"/>
+            <path d="M-2.8 6L2.6 0M-2.6 0L2.4-6M-2.3-6L2.1-12M-2-12L1.9-18M2.8 6L-2.6 0M2.6 0L-2.4-6M2.3-6L-2.1-12M2-12L-1.9-18" stroke="#efe4cc" stroke-width=".4"/>
+            <path d="M-5-24Q-5.4-30-2.6-31.4L0-33L2.6-31.4Q5.4-30 5-24Z" fill="#2f7686" stroke="#5a4a3e" stroke-width=".7"/><path d="M0-33V-41" stroke="#5a4a3e" stroke-width=".9"/><circle cx="0" cy="-27" r="1" fill="#ffcf8a"/></g>
+          <text x="174" y="164" font-family="BodoniI" font-style="italic" font-size="8.5" fill="#2f5d66" text-anchor="start" filter="url(#halo)">Cairo Tower</text>
+          <g transform="translate(166 72)"><circle class="ring" r="9" fill="none" stroke="#b8402a" stroke-width="1.4"/>
+            <g class="pin"><path d="M0 0c-6-8-10-12-10-18a10 10 0 0 1 20 0c0 6-4 10-10 18z" fill="#b8402a" stroke="#6e1e10" stroke-width=".8"/><circle cx="0" cy="-18" r="3.6" fill="#fbf6ea"/></g></g>
+          <g filter="url(#halo)"><text x="166" y="94" font-family="Ruqaa" font-weight="700" font-size="15" fill="#2b2520" text-anchor="middle">دهبية الياسمين</text>
+          <text x="166" y="107" font-family="BodoniI" font-style="italic" font-size="10" fill="#5a4a3e" text-anchor="middle">Zamalek</text></g>
+          <text x="290" y="104" font-family="BodoniI" font-style="italic" font-size="9" fill="#8a7a68" text-anchor="middle">Downtown</text>
+          <text x="44" y="150" font-family="BodoniI" font-style="italic" font-size="9" fill="#8a7a68" text-anchor="middle">Dokki</text>
+          <g transform="translate(34 40)" stroke="#5a4a3e" stroke-width=".8" fill="none"><circle r="14"/><path d="M0-12L3 0L0 12L-3 0Z" fill="#5a4a3e" fill-opacity=".25"/><text y="-17" font-size="8" font-family="BodoniI" text-anchor="middle" fill="#5a4a3e" stroke="none">N</text></g>
+        </svg>
+      </a>
+
+      <header class="sec rv"><span class="no"><i class="ink" style="--m:url(type/reply.png); --ar:1.944" role="img" aria-label="مستنيين ردكم"></i></span><small>Kindly reply by 1 June 2027</small></header>
+      <div class="stamps rv" style="margin-top:0">
+        <button class="stamp" id="stRsvp" style="--c:#b8402a; --r:-7deg" aria-expanded="false" aria-controls="rsvpBox">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="34.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path id="s1" d="M50 50 m-38.6 0 a38.6 38.6 0 1 1 77.2 0 a38.6 38.6 0 1 1 -77.2 0" fill="none"/><text font-size="6.6" font-family="BodoniI" font-style="italic" fill="currentColor" letter-spacing=".9" direction="ltr"><textPath href="#s1">R·S·V·P · KINDLY REPLY · R·S·V·P · KINDLY REPLY ·</textPath></text>
+            <path d="M34 48l10 10 22-22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          تأكيد الحضور</button>
+        <a class="stamp" id="ics" style="--c:#2f6f7e; --r:5deg" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D9%81%D8%B1%D8%AD%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%88%20%D9%85%D8%B1%D9%8A%D9%85%20%C2%B7%20Youssef%20%26%20Mariam%20wedding&amp;dates=20270610T160000Z/20270610T220000Z&amp;location=Al-Yasmine%20Dahabiya%2C%20Zamalek%2C%20Cairo&amp;details=Katb%20el-ketab%207%3A00%20pm%20%C2%B7%20Zaffa%208%3A00%20pm%20%C2%B7%20Dinner%209%3A30%20pm%20%C2%B7%20Cake%2011%3A00%20pm%20%C2%B7%20Al-Yasmine%20Dahabiya%2C%20Zamalek%20dock">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="34.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path id="s2" d="M50 50 m-38.6 0 a38.6 38.6 0 1 1 77.2 0 a38.6 38.6 0 1 1 -77.2 0" fill="none"/><text font-size="6.6" font-family="BodoniI" font-style="italic" fill="currentColor" letter-spacing=".9" direction="ltr"><textPath href="#s2">SAVE THE DATE · 10 · VI · 2027 · SAVE THE DATE ·</textPath></text>
+            <rect x="32" y="34" width="36" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 44h36M41 29v9M59 29v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="50" y="61" font-size="14" font-family="Ruqaa" font-weight="700" fill="currentColor" text-anchor="middle">١٠</text></svg>
+          أضف للتقويم</a>
+        <a class="stamp" id="map" style="--c:#3d3129; --r:-3deg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Zamalek%2C%20Cairo">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="34.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path id="s3" d="M50 50 m-38.6 0 a38.6 38.6 0 1 1 77.2 0 a38.6 38.6 0 1 1 -77.2 0" fill="none"/><text font-size="6.6" font-family="BodoniI" font-style="italic" fill="currentColor" letter-spacing=".9" direction="ltr"><textPath href="#s3">AL-YASMINE · ZAMALEK · CAIRO · ZAMALEK · CAIRO ·</textPath></text>
+            <path d="M50 70c-9-11-14-17-14-25a14 14 0 0 1 28 0c0 8-5 14-14 25z" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="50" cy="45" r="5" fill="currentColor"/></svg>
+          الموقع</a>
+      </div>
+
+      <div class="rsvp" id="rsvpBox"><div>
+        <form id="rsvp">
+          <label>الاسم<input name="name" required autocomplete="name" placeholder="اسمك"></label>
+          <div class="seg" role="radiogroup" aria-label="الحضور">
+            <label><input type="radio" name="go" value="yes" checked>هحضر إن شاء الله</label>
+            <label><input type="radio" name="go" value="no">بعتذر</label>
+          </div>
+          <label>عدد الحضور<select name="n"><option>١</option><option>٢</option><option>٣</option><option>٤</option><option>٥</option></select></label>
+          <button class="send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg>أرسل الرد عبر واتساب</button>
+          <a class="send" id="wa" target="_blank" rel="noopener" hidden style="background:#25603f; text-decoration:none">افتح واتساب لإرسال الرد</a>
+          <p class="note" style="margin:0">kindly reply by 1 June 2027</p>
+        </form>
+      </div></div>
+
+      <p class="note">Valet parking at the Zamalek dock.</p>
+      <img class="foot" src="type/footer.png" alt="فرحتنا متكملش غير بيكم">
+      <div class="links">
+        <button id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>إعادة الدعوة</button>
+        <a href="card.png" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>حفظ البطاقة</a>
+      </div>
+    </div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="الصفحات · Pages">
+  <button data-go="1" aria-current="true" aria-label="اللوحة · The painting"><img src="type/toPainting.png" alt=""></button>
+  <button data-go="2" aria-current="false" aria-label="التفاصيل · Details"><img src="type/toDetails.png" alt=""></button>
+</nav>
+<button class="fab" id="music" aria-label="إيقاف الموسيقى · Mute music" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path id="mute" d="M3 3l18 18" opacity="0"/></svg>
+</button>
+<audio id="audio" src="audio/invite.mp3" preload="auto"></audio>
+<script src="engine.js"></script>
+<script src="scene.js"></script>
+<script src="decor.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

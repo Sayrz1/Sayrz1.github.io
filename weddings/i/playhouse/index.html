@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosalind & Hal, a wedding in three acts</title>
+<meta name="claude:search" content="A wedding invitation staged as a Victorian paper toy theatre. Guests pull a cord to open velvet curtains, scroll through the couple's story in paper scenery, read a playbill of the day, find their seat, reply at a box office that prints a ticket, and throw roses at the curtain call.">
+<meta name="description" content="Saturday 2 October 2027, The Linnet Playhouse, Bath. Pull the cord to open the curtain.">
+<meta property="og:title" content="Rosalind & Hal, a wedding in three acts">
+<meta property="og:description" content="Saturday 2 October 2027, Bath. Pull the cord to open the curtain.">
+<meta property="og:image" content="share.jpg">
+<meta name="theme-color" content="#1b2536">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/rose.webp">
+<link rel="preload" href="fonts/elsie-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shut">
+<a class="skip" href="#playbill">Skip to the details</a>
+
+<section id="show" aria-label="The show">
+  <div class="house" id="house">
+    <div class="stage">
+      <div class="set" id="set1">
+        <div class="sky" style="background-image:url(img/sky_night.webp)"></div>
+        <img class="moon" src="img/moon.webp" alt="">
+        <div class="strip hills"></div>
+        <img class="wing l" src="img/wing_garden.webp" alt=""><img class="wing r" src="img/wing_garden.webp" alt="">
+        <div class="names">
+          <p class="kicker" id="dear"></p>
+          <h1><span class="drop" id="n1"></span><span class="drop amp" id="amp">&amp;</span><span class="drop" id="n2"></span></h1>
+          <div class="board drop" id="board"><p id="boardText"></p></div>
+        </div>
+        <img class="linnet a" src="img/linnet.webp" alt=""><img class="linnet b" src="img/linnet.webp" alt="">
+        <div class="strip bank"></div>
+      </div>
+      <div class="set" id="set2">
+        <div class="sky" style="background-image:url(img/sky_street.webp)"></div>
+        <div class="strip terrace"></div>
+        <div class="playhouse"><img src="img/playhouse.webp" alt=""><b>The Merchant Theatre</b></div>
+        <div class="strip cobbles"></div>
+        <img class="lamp" src="img/lamp.webp" alt=""><i class="pool"></i>
+        <img class="duo" src="img/couple_rain.webp" alt="Rosalind and Hal under one red umbrella">
+        <div class="rain"><i></i><i></i></div>
+      </div>
+      <div class="set" id="set3">
+        <div class="sky" style="background-image:url(img/sky_sea.webp)"></div>
+        <div class="strip cuillin"></div>
+        <div class="wave w0"><i></i></div><div class="wave w1"><i></i></div>
+        <div class="boat"><img src="img/boat.webp" alt="Rosalind holding up a ring to Hal in a small boat"></div>
+        <div class="wave w2"><i></i></div><div class="wave w3"><i></i></div>
+        <img class="gull a" src="img/gull.webp" alt=""><img class="gull b" src="img/gull.webp" alt="">
+      </div>
+      <article class="card" id="card0"></article>
+      <article class="card" id="card1"></article>
+    </div>
+    <canvas class="curtain l"></canvas><canvas class="curtain r"></canvas>
+    <div class="shade"></div>
+    <i class="pillar l"></i><i class="pillar r"></i>
+    <picture class="header"><source media="(min-aspect-ratio: 9/10)" srcset="img/header_l.webp"><img src="img/header_p.webp" alt=""></picture>
+    <picture class="apron"><source media="(min-aspect-ratio: 9/10)" srcset="img/apron_l.webp"><img src="img/apron_p.webp" alt=""></picture>
+    <button class="btn" id="begin">Begin Act One</button>
+    <div class="gate" id="gate">
+      <div class="label"><p id="forWhom"></p><strong id="gateNames"></strong><p class="sub">are putting on a wedding</p></div>
+      <button id="cord" aria-label="Pull the cord to open the curtain"><span class="rope"></span><img src="img/tassel.webp" alt=""><em>Pull the cord</em></button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="playbill" class="room">
+    <i class="pelmet cornice"></i>
+    <img class="sconce l" width="260" height="420" src="img/o_sconce.webp" alt="" loading="lazy"><img class="sconce r" width="260" height="420" src="img/o_sconce.webp" alt="" loading="lazy">
+    <div class="hang"><img class="clip" width="300" height="200" src="img/o_clip.webp" alt=""><div class="bill" id="bill"></div></div>
+    <i class="wain"></i>
+  </section>
+
+  <section id="count" class="room" aria-label="Countdown">
+    <i class="garland"></i>
+    <h2>Curtain up in</h2>
+    <div class="moonrise"><img class="bigmoon" width="760" height="760" src="img/moon.webp" alt="" loading="lazy"><div class="boards" id="boards" role="timer"></div></div>
+    <img class="percher" width="150" height="110" src="img/linnet.webp" alt="" loading="lazy">
+    <i class="land hills2"></i><i class="land bank2"></i>
+  </section>
+
+  <section id="venue" class="room">
+    <i class="roofs"></i><i class="road"></i>
+    <div class="scene"><img class="street l" width="240" height="900" src="img/lamp.webp" alt="" loading="lazy"><div class="front"><img width="900" height="1000" src="img/playhouse.webp" alt="The Linnet Playhouse, a pink theatre front with red doors" loading="lazy"><b id="sign"></b></div><img class="street r" width="240" height="900" src="img/lamp.webp" alt="" loading="lazy"></div>
+    <div class="where sheet">
+      <h2 id="venueName"></h2>
+      <p>A Georgian playhouse with 212 seats, a leaky dome and a very kind stage manager. We have it for the whole day.</p>
+      <div class="btns"><a class="btn" id="map" target="_blank" rel="noopener">Directions</a><button class="btn green" id="cal">Add to calendar</button></div>
+      <div class="calmenu" id="calmenu" hidden><a id="gcal" target="_blank" rel="noopener">Google Calendar</a><button id="ics">Apple or Outlook</button></div>
+      <div class="tabs" id="travel"></div>
+    </div>
+  </section>
+
+  <section id="wardrobe" class="room">
+    <i class="pelmet swag"></i>
+    <h2>Wardrobe</h2>
+    <p class="lead">Dress for the front row. Pick a colour and the dolls will show you what we mean.</p>
+    <img class="rail" width="900" height="620" src="img/o_rail.webp" alt="" loading="lazy">
+    <div class="vanity"><img width="1000" height="960" src="img/o_mirror.webp" alt="" loading="lazy"><div class="dolls"><div class="doll" id="dollA"><img alt=""></div><div class="doll" id="dollB"><img alt=""></div></div></div>
+    <div class="sheet picks"><div class="swatches" id="swatches" role="group" aria-label="Colours"></div>
+    <p class="note" id="dressNote" aria-live="polite"></p></div>
+    <img class="boxes" width="620" height="420" src="img/o_boxes.webp" alt="" loading="lazy">
+    <i class="wain"></i>
+  </section>
+
+  <section id="cast" class="room">
+    <i class="pelmet cornice"></i>
+    <h2>The company</h2>
+    <ul id="castList"></ul>
+    <i class="wain dark"></i>
+  </section>
+
+  <section id="reviews" class="room">
+    <h2>What the critics said</h2>
+    <div class="notices" id="notices"></div>
+    <div class="exit"><img width="520" height="860" src="img/o_door.webp" alt="" loading="lazy"><b>Stage door</b><img class="street" width="240" height="900" src="img/lamp.webp" alt="" loading="lazy"></div>
+    <i class="kerb"></i>
+  </section>
+
+  <section id="seats" class="room">
+    <i class="pelmet swag"></i>
+    <div class="ask sheet"><h2>Find your seat</h2>
+    <p class="lead">Type your name and we'll put the spotlight on your table.</p>
+    <form id="seatForm"><label for="seatName">Your name</label><div class="row"><input id="seatName" autocomplete="name" placeholder="Harriet Lowe"><button class="btn">Find me</button></div></form>
+    <p class="note" id="seatMsg" aria-live="polite"></p></div>
+    <div class="plan" id="plan"><div class="planstage"><span>Stage</span></div><i class="spot"></i></div>
+  </section>
+
+  <section id="questions" class="room">
+    <i class="pelmet cornice"></i>
+    <h2>Before you ask</h2>
+    <div id="qa"></div>
+  </section>
+
+  <section id="office" class="room">
+    <i class="pelmet swag"></i>
+    <div class="kiosk">
+      <div class="crown"><img width="960" height="330" src="img/o_crown.webp" alt=""><h2>Box office</h2></div>
+      <div class="window">
+      <p class="lead" id="officeLead"></p>
+      <form id="rsvp" novalidate>
+        <div class="f"><label for="gName">Your name</label><input id="gName" autocomplete="name"><p class="err" id="nameErr"></p></div>
+        <fieldset class="f"><legend>Will you be there?</legend><div class="pick"><label><input type="radio" name="yes" value="y" checked><span>I'll be there</span></label><label><input type="radio" name="yes" value="n"><span>I can't come</span></label></div></fieldset>
+        <div id="ifYes">
+          <div class="f step"><span id="seatsLbl">Seats</span><div><button type="button" id="less" aria-label="One seat fewer">&minus;</button><output id="many" aria-labelledby="seatsLbl">1</output><button type="button" id="more" aria-label="One more seat">+</button></div></div>
+          <fieldset class="f"><legend>Supper</legend><div class="pick col" id="menu"></div></fieldset>
+          <div class="f"><label for="diet">Anything you can't eat?</label><input id="diet"></div>
+          <div class="f"><label for="song">A song that will get you dancing</label><input id="song"></div>
+        </div>
+        <div class="f"><label for="msg">A note for us</label><textarea id="msg" rows="3"></textarea></div>
+        <button class="btn big" id="print">Print my ticket</button>
+      </form>
+      <div class="slot" id="slot"><div class="ticket" id="ticket" tabindex="-1"></div></div>
+      <div class="after" id="after" hidden><a class="btn big" id="send" target="_blank" rel="noopener">Send our reply</a><button class="btn ghost" id="save">Save the ticket</button><button class="link" id="again">Change something</button><p class="note" id="sentMsg" aria-live="polite"></p></div>
+      </div>
+      <i class="counter"></i>
+    </div>
+    <i class="floor"></i><img class="ropes l" width="620" height="440" src="img/o_rope.webp" alt="" loading="lazy"><img class="ropes r" width="620" height="440" src="img/o_rope.webp" alt="" loading="lazy">
+  </section>
+</main>
+
+<section id="finale" aria-label="Curtain call">
+  <div class="house" id="house2">
+    <div class="stage">
+      <div class="set">
+        <div class="sky" style="background-image:url(img/sky_night.webp)"></div>
+        <div class="strip hills"></div><div class="strip gar"></div>
+        <img class="wing l" src="img/wing_garden.webp" alt="" loading="lazy"><img class="wing r" src="img/wing_garden.webp" alt="" loading="lazy">
+        <p class="fin">Thank you <br>and goodnight</p>
+        <i class="beam"></i><div class="strip bank"></div>
+        <img class="wed" src="img/couple_wed.webp" alt="Rosalind and Hal taking a bow in their wedding clothes">
+        <div id="floor"></div>
+      </div>
+    </div>
+    <canvas class="curtain l"></canvas><canvas class="curtain r"></canvas>
+    <i class="pillar l"></i><i class="pillar r"></i>
+    <picture class="header"><source media="(min-aspect-ratio: 9/10)" srcset="img/header_l.webp"><img src="img/header_p.webp" alt="" loading="lazy"></picture>
+    <picture class="apron"><source media="(min-aspect-ratio: 9/10)" srcset="img/apron_l.webp"><img src="img/apron_p.webp" alt="" loading="lazy"></picture>
+    <div class="encore"><button class="btn big" id="throw">Throw a rose</button><p id="roseCount" aria-live="polite"></p></div>
+  </div>
+  <footer class="room"><button class="link" id="share">Share</button><button class="link" id="replay">Watch it again</button></footer>
+</section>
+
+<button id="sound" aria-pressed="true" aria-label="Sound"><span></span><span></span><span></span></button>
+<a id="tab" href="#office">Box office</a>
+
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="config.js"></script><script src="sound.js"></script><script src="app.js"></script>
+</body>
+</html>

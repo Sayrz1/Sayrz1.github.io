@@ -1,0 +1,1 @@
+const INVITE={one:"Livia",two:"Theo",start:"2027-06-19T16:30:00+02:00",end:"2027-06-20T01:00:00+02:00",venue:"Torre dei Limoni",address:"Praiano, Amalfi Coast, Italy",map:"https://www.google.com/maps/search/?api=1&query=Praiano%2C+Amalfi+Coast%2C+Italy",whatsapp:""};

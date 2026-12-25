@@ -1,0 +1,1 @@
+const INVITE={one:"Inés",two:"Adam",start:"2027-04-24T17:00:00+02:00",end:"2027-04-25T01:30:00+02:00",venue:"Carmen de los Naranjos",address:"Cuesta de las Golondrinas, 12, Albaicín, Granada, Spain",map:"https://www.google.com/maps/search/?api=1&query=Albaic%C3%ADn%2C+Granada%2C+Spain",whatsapp:"",photo:""};

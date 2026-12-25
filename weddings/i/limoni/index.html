@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Livia &amp; Theo, 19 June 2027</title>
+<meta name="claude:search" content="An interactive digital wedding invitation for Livia and Theo in Praiano on the Amalfi Coast, painted in thick oils. Guests pull a silk ribbon to open a painted envelope, watch the coast paint itself, see a maiolica tile countdown, a three-picture love story, a day programme where the painting goes from afternoon to midnight with fireworks, and sign a canvas in real paint to RSVP. English and Italian.">
+<meta name="description" content="You are invited to the wedding of Livia and Theo on the Amalfi Coast, 19 June 2027.">
+<meta name="theme-color" content="#2b57b4">
+<link rel="icon" href="img/lemonone.webp">
+<link rel="preload" href="fonts/Italiana.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shut" >
+<div id="env" aria-label="A painted envelope tied with a silk ribbon">
+  <div class="lining"></div>
+  <div class="letter"><span class="mono">L<i>&amp;</i>T</span><img src="img/lemonone.webp" alt="" width="240" height="341"></div>
+  <div class="pocket"><canvas id="pocket" aria-hidden="true"></canvas></div>
+  <div class="flap"><div class="ff"><canvas id="flap" aria-hidden="true"></canvas></div><div class="fb"></div></div>
+  <img class="branch" src="img/corner.webp" alt="" width="900" height="890">
+  <div class="ribbon" id="ribbon">
+    <img class="st up" src="img/strip.webp" alt="" draggable="false"><img class="st dn" src="img/strip.webp" alt="" draggable="false">
+    <canvas id="bow" width="760" height="622" aria-hidden="true"></canvas>
+  </div>
+  <p class="tag" id="tag" hidden></p>
+  <button id="open" type="button" data-i="open">Open the invitation</button>
+</div>
+
+<div id="bar">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="it" aria-pressed="false" lang="it" aria-label="Italiano">IT</button></div>
+</div>
+<button id="music" type="button" aria-pressed="false" data-a="sound" aria-label="Music"><i></i><i></i><i></i><i></i></button>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<main>
+  <section id="hero" aria-label="Invitation">
+    <canvas class="full" id="heroc" role="img" aria-label="An oil painting of a lemon tower and villa above the sea on the Amalfi Coast"></canvas>
+    <div class="card">
+      <h1><span>Livia</span><em>&amp;</em><span>Theo</span></h1>
+      <p data-i="invite"></p>
+      <p class="date" data-i="date"></p>
+      <p class="where" data-i="place"></p>
+    </div>
+    <img class="branch" src="img/corner.webp" alt="" width="900" height="890">
+    <p class="tilt" id="tilt"></p>
+  </section>
+
+  <section id="count">
+    <h2 data-i="count"></h2>
+    <div class="wallbox"><div id="wall" role="timer" aria-live="off"></div><img class="garland" src="img/frame.webp" alt="" width="900" height="1125" loading="lazy"></div>
+    <p class="small" data-i="tap"></p>
+  </section>
+
+  <section id="story">
+    <h2 data-i="story"></h2>
+    <article><canvas data-v="granita" role="img" aria-label="Painting: two lemon granitas on a blue tiled table"></canvas><div><h3 data-i="s1h"></h3><p data-i="s1"></p></div></article>
+    <article><canvas data-v="rowboat" role="img" aria-label="Painting: a rowing boat seen from above on turquoise water"></canvas><div><h3 data-i="s2h"></h3><p data-i="s2"></p></div></article>
+    <article><canvas data-v="ring" role="img" aria-label="Painting: a gold ring standing in a cut lemon"></canvas><div><h3 data-i="s3h"></h3><p data-i="s3"></p></div></article>
+  </section>
+
+  <section id="venue">
+    <div class="garden"><img class="more l" src="img/fountain.webp" alt="" width="1200" height="1040" loading="lazy"><img class="more r" src="img/fountain.webp" alt="" width="1200" height="1040" loading="lazy"><canvas id="jets" aria-hidden="true"></canvas><img id="fount" src="img/fountain.webp" alt="A garden fountain between two cypresses, spilling over with pink flowers" width="1200" height="1040" loading="lazy"></div>
+    <div class="green">
+      <h2 data-i="venueh"></h2><p data-i="venue"></p>
+      <div class="acts"><a class="btn" id="map" target="_blank" rel="noopener" data-i="map"></a><a class="btn line" id="cal" target="_blank" rel="noopener" data-i="cal"></a></div>
+    </div>
+  </section>
+
+  <section id="day">
+    <div class="stage">
+      <canvas class="full" id="dayc" role="img" aria-label="The same coast painted from afternoon to midnight, with the windows lighting up"></canvas>
+      <div class="boats" aria-hidden="true"><img src="img/sail.webp" alt=""><img src="img/sail.webp" alt=""></div>
+      <canvas id="fire" aria-hidden="true"></canvas>
+    </div>
+    <div class="hours">
+      <h2 data-i="dayh"></h2>
+      <ol>
+        <li><div><time datetime="16:30">4.30</time><h3 data-i="p1"></h3><p data-i="p1t"></p></div></li>
+        <li><div><time datetime="17:30">5.30</time><h3 data-i="p2"></h3><p data-i="p2t"></p></div></li>
+        <li><div><time datetime="19:00">7.00</time><h3 data-i="p3"></h3><p data-i="p3t"></p></div></li>
+        <li><div><time datetime="20:30">8.30</time><h3 data-i="p4"></h3><p data-i="p4t"></p></div></li>
+        <li><div><time datetime="22:30">10.30</time><h3 data-i="p5"></h3><p data-i="p5t"></p></div></li>
+        <li><div><time datetime="00:00">12.00</time><h3 data-i="p6"></h3><p data-i="p6t"></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="know">
+    <h2 data-i="knowh"></h2>
+    <div class="wear"><h3 data-i="wearh"></h3><p data-i="wear"></p>
+      <ul id="swatches"><li><i></i><span data-i="c1"></span></li><li><i></i><span data-i="c2"></span></li><li><i></i><span data-i="c3"></span></li><li><i></i><span data-i="c4"></span></li><li><i></i><span data-i="c5"></span></li></ul></div>
+    <div class="rest"><div><h3 data-i="geth"></h3><p data-i="get"></p></div><div><h3 data-i="stayh"></h3><p data-i="stay"></p></div><div><h3 data-i="gifth"></h3><p data-i="gift"></p></div></div>
+  </section>
+
+  <section id="reply">
+    <h2 data-i="signh"></h2><p class="lead" data-i="signp"></p>
+    <div class="easel"><canvas id="pad" role="img" aria-label="A blank canvas you can paint on" tabindex="-1"></canvas><img src="img/sprig.webp" alt="" width="800" height="361" loading="lazy"></div>
+    <div class="tools"><div class="paints" role="radiogroup" data-a="wash" aria-label="Colours" id="paints"></div><div><button type="button" class="txt" id="wipe" data-i="wipe"></button><button type="button" class="txt" id="keep" data-i="keep"></button></div></div>
+    <form id="rsvp" novalidate>
+      <div class="f"><label for="r-name" data-i="name"></label><input id="r-name" name="name" autocomplete="name" maxlength="80" aria-describedby="r-err"><p id="r-err" role="alert"></p></div>
+      <fieldset><legend data-i="coming"></legend><label><input type="radio" name="yes" value="yes" checked><span data-i="yes"></span></label><label><input type="radio" name="yes" value="no"><span data-i="no"></span></label></fieldset>
+      <div class="f" id="party"><span class="lb" data-i="party"></span><div class="step"><button type="button" id="less" data-a="less">&minus;</button><output id="n">1</output><button type="button" id="more" data-a="more">+</button></div></div>
+      <div class="f"><label for="r-note" data-i="note"></label><textarea id="r-note" rows="2" maxlength="300" aria-describedby="r-nh"></textarea><p id="r-nh" class="help" data-i="noteh"></p></div>
+      <button class="btn" type="submit" data-i="send"></button><p class="help" data-i="by"></p>
+    </form>
+    <div id="sent" tabindex="-1" hidden><h3 id="sent-line"></h3><img id="shot" alt=""><p id="holdimg" class="help" data-i="holdimg"></p><p data-i="sentp"></p><div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener" data-i="wa"></a><button type="button" class="btn line" id="copy" data-i="copy"></button></div><button type="button" class="txt" id="edit" data-i="edit"></button></div>
+  </section>
+
+  <footer><p data-i="bye"></p><h2>Livia <em>&amp;</em> Theo</h2><button type="button" class="txt" id="replay" data-i="again"></button></footer>
+</main>
+<audio id="song" src="audio/waltz.mp3" loop preload="none"></audio>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="config.js"></script><script src="words.js"></script><script src="paint.js"></script><script src="sound.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>June and Ray: the Starlite</title>
+<meta name="claude:search" content="A digital wedding invitation set on a Route 66 road trip. Guests turn a car key, scroll to drive a convertible past neon signs, a gas pump countdown and a drive-in movie schedule, then sign a motel register to RSVP. Retro Americana travel poster look in 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="June and Ray are getting married on October 9, 2027 in Tucumcari, New Mexico. Come along for the drive.">
+<meta name="theme-color" content="#2b1a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c9f9b'/%3E%3Cpath d='M16 4l2.6 8.4L27 16l-8.4 2.6L16 28l-2.6-9.4L5 16l8.4-3.6z' fill='%23fff0d2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Yellowtail-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="parked">
+<canvas id="road" aria-hidden="true"></canvas>
+
+<div id="gate" role="dialog" aria-label="Start the invitation">
+  <p class="for" id="for">You're invited</p>
+  <button id="ignition" aria-label="Turn the key to start">
+    <svg viewBox="-160 -160 320 320" aria-hidden="true">
+      <defs>
+        <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfdff"/><stop offset=".35" stop-color="#8f97a8"/><stop offset=".55" stop-color="#f3f6fb"/><stop offset="1" stop-color="#6a7083"/></linearGradient>
+        <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".5" stop-color="#e2a13c"/><stop offset="1" stop-color="#a8642a"/></linearGradient>
+        <path id="arc" d="M-118 0A118 118 0 0 1 118 0"/>
+      </defs>
+      <circle r="150" fill="#1c9f9b"/><circle r="150" fill="none" stroke="#fff0d2" stroke-width="5"/>
+      <g fill="#fff0d2" font-family="Overpass" font-weight="900" font-size="21" text-anchor="middle"><text transform="rotate(-62) translate(0 -115)">OFF</text><text transform="translate(0 -115)">ON</text><text transform="rotate(62) translate(0 -115)">START</text></g>
+      <circle r="98" fill="url(#cr)"/><circle r="86" fill="#c9cfdb"/><circle r="80" fill="url(#cr)"/>
+      <g id="key"><circle r="52" fill="#5b6072"/><circle r="47" fill="url(#cr)"/>
+        <path d="M-9-40H9V60H-9z" fill="url(#cr)"/><path d="M0 34c40 0 62 20 62 50S36 142 0 142-62 114-62 84s22-50 62-50z" fill="url(#br)" stroke="#8a4f22" stroke-width="3"/><circle cy="118" r="10" fill="#1c9f9b"/><text y="92" text-anchor="middle" font-family="Yellowtail" font-size="40" fill="#7a2030">J+R</text></g>
+    </svg>
+  </button>
+  <p class="turn">Turn the key</p>
+  <p class="snd">There's a radio. Sound on, if you can.</p>
+  <p class="load" id="load" role="status">Warming up the neon</p>
+</div>
+
+<main id="trip">
+  <section id="s0" style="--h:135">
+    <div class="stick"><header class="hero"><h1><span class="sr">June and Ray are getting married. </span><span data-c="dateLong">Saturday, October 9, 2027</span></h1><p><span data-c="town"></span>, <span data-c="state"></span></p><p class="go">Scroll to drive</p></header></div>
+  </section>
+
+  <section id="s1" style="--h:190">
+    <div class="stick"><article class="enamel"><i></i><i></i><i></i><i></i>
+      <h2 class="script">Come on out</h2>
+      <p>Together with their families, <b data-c="oneFull"></b> and <b data-c="twoFull"></b> would love you there when they get married.</p>
+      <p class="big">Five o'clock, <span data-c="dateLong"></span></p>
+      <p><span data-c="venue"></span>, Route&nbsp;66<br><span data-c="town"></span>, <span data-c="state"></span></p>
+      <p class="btns"><button id="cal" class="btn">Add to calendar</button><a id="map" class="btn alt" target="_blank" rel="noopener">See the map</a></p>
+    </article></div>
+  </section>
+
+  <section id="s2" style="--h:560"><h2 class="sr">How they met</h2><p class="sr" id="rhyme"></p></section>
+
+  <section id="s3" style="--h:230">
+    <div class="stick"><article class="enamel red"><i></i><i></i><i></i><i></i>
+      <h2 class="script">She said yes at "So"</h2>
+      <p>Six years after the breakdown, Ray pulled over right here. He had a speech on three index cards. He got one word in.</p>
+      <p>The ring she wears is smaller. She prefers it.</p>
+    </article></div>
+  </section>
+
+  <section id="s4" style="--h:220"><h2 class="sr">Countdown</h2><p class="sr" id="count"></p></section>
+
+  <section id="s5" style="--h:640"><h2 class="sr">The program</h2><ol class="sr" id="program"></ol></section>
+
+  <section id="s6" class="flow"><div class="wrap">
+    <h2 class="hwy">Tucumcari <b>exits</b></h2>
+    <div id="exits"></div>
+  </div></section>
+
+  <section id="s7" class="flow"><div class="wrap">
+    <form id="book" class="ledger" novalidate>
+      <h2 class="script">Sign the register</h2>
+      <p class="by">Kindly reply by <span data-c="replyBy"></span></p>
+      <fieldset class="yes"><legend>Are you coming?</legend>
+        <label><input type="radio" name="coming" id="yes" value="yes" checked><span>Wouldn't miss it</span></label>
+        <label><input type="radio" name="coming" id="no" value="no"><span>Can't make it</span></label></fieldset>
+      <label class="f">Name on the room<input id="name" name="name" autocomplete="name" maxlength="40" aria-describedby="nameErr"><small id="nameErr" class="err" role="alert"></small></label>
+      <div class="only">
+        <div class="f" role="group" aria-labelledby="pl"><span id="pl">Guests in your party</span><div class="step"><button type="button" id="less" aria-label="One fewer guest">&minus;</button><output id="party" aria-live="polite">2</output><button type="button" id="more" aria-label="One more guest">+</button></div></div>
+        <label class="f">Supper<select id="supper"></select></label>
+        <label class="f">A song you'll dance to<input id="song" maxlength="80"></label>
+      </div>
+      <button class="btn wide" id="send">Sign the book</button>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <div class="fobwrap"><div class="fob" id="fob"><svg viewBox="0 0 260 420" aria-hidden="true"><path d="M130 34L238 210 130 410 22 210z" fill="#cf2a2f" stroke="#cf2a2f" stroke-width="22" stroke-linejoin="round"/><path d="M130 52L224 210 130 390 36 210z" fill="none" stroke="#fff0d2" stroke-width="4" stroke-linejoin="round"/><circle cx="130" cy="66" r="13" fill="#2b1a33" stroke="#dfe4ec" stroke-width="5"/><g text-anchor="middle" fill="#fff0d2"><text x="130" y="140" font-family="Yellowtail" font-size="42">Starlite</text><text id="room" x="130" y="246" font-family="Bungee" font-size="92">12</text><text id="fobname" x="130" y="284" font-family="Overpass" font-weight="800" font-size="19"></text></g></svg></div></div>
+      <h2 class="script" id="dh"></h2><p id="dp"></p>
+      <p class="btns"><a class="btn" id="sendtext" hidden>Send it as a text</a><button class="btn alt" id="edit">Change my reply</button></p>
+      <p class="note" id="sample" hidden>This is a sample invitation, so your reply stays on this device.</p>
+    </div>
+  </div></section>
+
+  <section id="s8" class="flow last"><div class="sky"><p class="script" id="tap">Tap the sky</p></div>
+    <div class="wrap"><div class="post">
+      <h2 class="script">Send us a postcard</h2>
+      <p>Write something for the two of them to read on the way to the Pacific.</p>
+      <label class="f">Your message<textarea id="msg" rows="3" maxlength="140"></textarea></label>
+      <button class="btn wide" id="make">Make my postcard</button>
+      <figure id="card" hidden><canvas id="pc" width="1500" height="1000" role="img" aria-label="Your postcard: Greetings from Tucumcari"></canvas><figcaption class="btns"><button class="btn" id="save">Save the postcard</button></figcaption><p class="note" id="hold" hidden>Press and hold the picture to save it.</p></figure>
+    </div>
+    <p class="bye">Drive safe. See you in October.</p></div>
+  </section>
+</main>
+
+<div id="cap" aria-live="off"></div>
+<div id="toast" role="status"></div>
+<nav id="dash" aria-label="Dashboard">
+  <button id="radio" aria-label="Radio: change station"><span class="dial"><i id="needle"></i></span><span id="stn">Off</span></button>
+  <button id="cruise" aria-pressed="false">Cruise</button>
+  <a href="#s7" id="torsvp">RSVP</a>
+</nav>
+<noscript><style>#gate,#dash{display:none}.sr{position:static!important;width:auto!important;height:auto!important;clip:auto!important}</style></noscript>
+<script src="config.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
