@@ -79,7 +79,7 @@ footer{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:s
  .pic{box-shadow:.8cqw 1.1cqw 1.6cqw -.2cqw #5c588c80}.card:hover .pic,.seat:has(.solid:hover) .pic{box-shadow:2cqw 3cqw 4cqw -.4cqw #5c588c73}
  .rose{width:20cqw;left:calc(var(--px)*1cqw + 8cqw);top:calc(var(--py)*1cqw + 11cqw)}
  .r .say,.l .say{left:7cqw;width:68cqw;top:calc(var(--py)*1cqw + 43cqw);transform:none}
- .say h2{font-size:12cqw!important}#starlite .say h2,#playhouse .say h2,#clementine .say h2{font-size:8.6cqw!important}#rose .say h2{font-size:8.3cqw!important}#egyptian .say h2,#naranjos .say h2{font-size:9.8cqw!important}.say h3{font-size:clamp(1.1rem,5cqw,2.4rem);margin-top:.35em}.say p{font-size:clamp(1rem,4.1cqw,1.7rem);line-height:1.38;margin:.3em 0 .85em}.ar{display:none!important}
+ .say h2{font-size:12cqw!important}#starlite .say h2,#playhouse .say h2,#clementine .say h2{font-size:8.6cqw!important}#rose .say h2{font-size:12cqw!important}#egyptian .say h2,#naranjos .say h2{font-size:9.8cqw!important}.say h3{font-size:clamp(1.1rem,5cqw,2.4rem);margin-top:.35em}.say p{font-size:clamp(1rem,4.1cqw,1.7rem);line-height:1.38;margin:.3em 0 .85em}.ar{display:none!important}
  .glow i{width:52cqw;margin:-26cqw}
  #flat{--x:var(--ypx);--y:var(--ypy)}#flat canvas{left:calc(var(--ypx)*1cqw);top:calc(var(--ypy)*1cqw);height:calc(var(--pcard)*1cqw)}
  #yours{position:relative;left:auto;top:auto;transform:none;width:auto;margin-top:-6cqw;background:#fffaf8;border-radius:16px 16px 0 0;padding:30px 6cqw 36px;box-shadow:0 -14px 34px -16px #4d3f6e66}#make{max-width:560px;margin:auto}#make h2{font-size:clamp(3.4rem,15cqw,6rem)}
